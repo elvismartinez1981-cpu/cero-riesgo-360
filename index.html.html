@@ -1,0 +1,935 @@
+<title>Cero Riesgo 360</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: sistema de gestión para un prevencionista y sus empresas
+   IDEA la señalética de seguridad: verde de condición segura, amarillo de advertencia
+   PICTURE la carpeta de documentos de cada empresa, ordenada por tipo
+   COLOUR verde profundo #0b4a3a, blanco, amarillo señal #ffd400, rojo #d6402b para borrar
+   TYPE Inter Tight 700 + Inter
+   LAYOUT laptop: empresas a la izquierda, carpeta a la derecha; teléfono: apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#14201c,#e7eeea);--mute:light-dark(#5a6b65,#9aaba4);--line:light-dark(#dfe6e3,#26332e);--soft:light-dark(#f2f6f4,#16201c);--green:#0b4a3a;--green2:light-dark(#0b4a3a,#5fc79d);--yel:#ffd400;--red:light-dark(#c0341f,#ff7a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--green);color:#fff;padding-block:22px 20px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:64px;height:64px;flex:none;border-radius:12px;box-shadow:0 2px 8px #0004}
+.brand h1{font-size:clamp(24px,3vw,32px)}
+.brand p{margin:2px 0 0;color:#cfe3da;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:transparent;color:#fff;border:1px solid #ffffff55}
+.tabs button.on{background:var(--yel);color:#14201c;border-color:var(--yel)}
+main{max-width:1240px;margin:0 auto;padding-block:28px 64px}
+button,.btn{font:600 15px Inter,sans-serif;border-radius:8px;padding:10px 16px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--green2)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.pri{background:var(--green);color:#fff;border-color:var(--green)}
+.pri:hover{background:#0e5c48}
+.del{color:var(--red)}
+.sm{min-height:36px;padding:6px 12px;font-size:14px}
+input,select,textarea{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ph{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ph h2{font-size:20px}
+.list{list-style:none;margin:0;padding:6px}
+.list li button{width:100%;justify-content:space-between;border:0;background:transparent;text-align:left;padding:12px;font-weight:500;white-space:normal}
+.list li button.on{background:var(--soft);box-shadow:inset 4px 0 0 var(--yel)}
+.list small{color:var(--mute);font-weight:400}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;padding:18px}
+.form .full{grid-column:1/-1}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+.head h2{font-size:clamp(28px,3.6vw,40px)}
+.meta{color:var(--mute);margin-top:6px}
+.key{display:inline-flex;gap:10px;align-items:center;background:var(--soft);border:1px dashed var(--green2);border-radius:8px;padding:6px 6px 6px 12px;font:600 15px ui-monospace,Menlo,monospace}
+.cat{margin-top:26px}
+.cat h3{font-size:18px;display:flex;gap:10px;align-items:center;padding-bottom:8px;border-bottom:2px solid var(--green2)}
+.cat h3 span{background:var(--yel);color:#14201c;font:600 13px Inter;border-radius:99px;padding:1px 9px}
+.doc{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.ic{width:40px;height:48px;border-radius:4px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font:700 11px Inter;color:var(--green2)}
+.doc b{display:block;overflow-wrap:anywhere}
+.doc small{color:var(--mute);display:block;overflow-wrap:anywhere}
+.mods{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin:4px 0 0}
+.mods button{border:0;border-radius:8px 8px 0 0;background:transparent;margin-bottom:-2px;border-bottom:3px solid transparent;font-size:16px}
+.mods button.on{border-bottom-color:var(--yel);background:var(--soft);color:var(--green2)}
+.mods span{font:600 12px Inter;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:0 7px;color:var(--mute)}
+.dsum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:16px 0 10px}
+.dsum .big{font:700 clamp(40px,6vw,56px)/1 "Inter Tight",sans-serif;color:var(--green2)}
+.bar{display:flex;height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.req{display:grid;grid-template-columns:96px minmax(0,1fr) 140px;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.req .art{font:600 13px Inter;color:var(--green2);padding-top:3px}
+.req small{display:block;color:var(--mute);margin-top:2px}
+.req .doc{padding:8px 0;border-bottom:0;grid-template-columns:40px minmax(0,1fr)}
+.req .doc .acts{grid-column:2}
+.st{font:600 14px Inter;border-radius:8px;padding:8px 10px;min-height:40px;display:inline-block;border:1px solid var(--line)}
+.st-ok{background:light-dark(#dff5e9,#123d2a);color:light-dark(#0f6b41,#7fe0ad)}
+.st-no{background:light-dark(#fde4df,#4a1d16);color:var(--red)}
+.st-pend{background:var(--soft);color:var(--mute)}
+.st-na{background:var(--soft);color:var(--mute);font-style:italic}
+@media(max-width:760px){.req{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.2em,1fr));gap:10px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile b{font:700 26px "Inter Tight",sans-serif;display:block}.tile b small{font-size:15px;color:var(--mute)}
+.tile span{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.tt{width:100%;border-collapse:collapse;font-size:15px}
+.tt th{text-align:left;font:600 13px Inter;color:var(--mute);padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+.tt td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tt td:first-child{white-space:normal;min-width:160px}
+.tt tbody tr{cursor:pointer}.tt tbody tr:hover{background:var(--soft)}
+.tt small{color:var(--mute)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle}
+.dot.ok{background:#1f9d63}.dot.no{background:var(--red)}.dot.venc{background:#e0a400}.dot.na{background:var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:14px}
+.fsec{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.fsec h3{font-size:16px;margin-bottom:6px}.fsec p{margin:4px 0;font-size:15px}
+.wlist{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:8px;background:var(--bg)}
+.wck{display:flex;gap:8px;align-items:center;padding:6px;color:var(--ink);font-weight:400;font-size:15px}
+.wck small{color:var(--mute)}
+.ptsb{border-bottom:1px solid var(--line)}.ptsb .doc{border-bottom:0}
+.auto{font-weight:600}
+.auto.bien{color:light-dark(#0f7a47,#5fd39a)!important}
+.auto.mal{color:var(--red)!important}
+.vchip{display:inline-block;font:600 12px Inter;border-radius:99px;padding:2px 9px;margin-top:4px}
+.v-no{background:light-dark(#fde4df,#4a1d16);color:var(--red)}.v-venc{background:light-dark(#fff1c2,#3d3210);color:light-dark(#8a6400,#ffd45c)}.v-ok{background:light-dark(#dff5e9,#123d2a);color:light-dark(#0f6b41,#7fe0ad)}
+.alertas{border:1px solid var(--red);border-left-width:5px;border-radius:10px;padding:10px 14px;margin-bottom:18px;background:light-dark(#fff7f5,#2a1512)}
+.alertas summary{cursor:pointer}.alertas ul{margin:8px 0 0;padding-left:4px;list-style:none}.alertas li{padding:3px 0;font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px;background:transparent}
+.seg button.on{background:var(--green);color:#fff}
+.eppgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px;margin-top:14px}
+.eppc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.eppc img,.eppc .noimg{width:84px;height:84px;object-fit:contain;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.eppc .noimg{display:grid;place-items:center;font-size:12px;color:#8a9a94;text-align:center}
+.eppc small{display:block;color:var(--mute);font-size:13px}
+.nohov tbody tr{cursor:default}.nohov tbody tr:hover{background:none}
+.mtx td,.mtx th{text-align:center}.mtx td:first-child,.mtx th:first-child{text-align:left}
+.ck{color:#1f9d63;font-weight:700;font-size:18px}
+.pct{font:700 14px Inter;padding:2px 8px;border-radius:6px}.p-ok{background:light-dark(#dff5e9,#123d2a);color:light-dark(#0f6b41,#7fe0ad)}.p-venc{background:light-dark(#fff1c2,#3d3210);color:light-dark(#8a6400,#ffd45c)}.p-no{background:light-dark(#fde4df,#4a1d16);color:var(--red)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.chips button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:99px}
+.chips button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+.empty svg{width:120px;height:auto;margin-bottom:10px}
+.note{font-size:14px;color:var(--mute)}
+.msg{padding:10px 14px;border-radius:8px;background:var(--soft);margin:10px 0;font-size:15px}
+.msg.err{color:var(--red)}
+.login{max-width:460px;margin:30px auto;padding:28px}
+.login h2{font-size:30px;margin-bottom:6px}
+.confirm{background:light-dark(#fff6cc,#3a3310);border:1px solid var(--yel);border-radius:8px;padding:10px 12px;margin-top:8px}
+progress{width:100%;height:8px;accent-color:var(--green2)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.doc{grid-template-columns:40px minmax(0,1fr)}.doc .acts{grid-column:1/-1}}
+</style>
+
+<header class="top wrap"><div class="in">
+  <div class="brand">
+    <img class="logo" src="data:image/webp;base64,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" alt="Cero Riesgo Asesorías y Coaching" width="64" height="64">
+    <div><h1>Cero Riesgo 360</h1><p id="sub">Gestión documental en prevención de riesgos</p></div>
+  </div>
+  <div class="tabs" id="tabs" hidden>
+    <button id="tAdmin" class="on">Administración</button>
+    <button id="tPortal">Vista empresa</button>
+  </div>
+  <div class="tabs"><button id="tSalir" hidden>Salir</button>
+  </div>
+</div></header>
+
+<main class="wrap" id="app"><p class="note">Cargando…</p></main>
+<footer class="wrap" style="border-top:1px solid var(--line);padding-block:20px 40px"><div style="max-width:1240px;margin:0 auto">
+ <details><summary class="note" style="cursor:pointer">Cero Riesgo 360 · versión 2.0 · historial de cambios</summary>
+  <ul class="note" style="margin:10px 0 0;padding-left:20px">
+   <li><b>2.0</b> (08-12-2026): versión conectada a Firebase para publicarla en GitHub Pages: ingreso con correo y contraseña, usuarios por empresa creados por el administrador, datos en Firestore y archivos en Storage. Las imágenes de EPP quedan guardadas junto al catálogo.</li>
+   <li><b>1.6</b> (08-12-2026): panel de inicio con el cumplimiento de todas las empresas; fechas de vencimiento en documentos y alertas por empresa (documentos, capacitaciones y EPP por renovar); informe de cumplimiento en PDF por empresa; catálogo de EPP con nombre, certificación, cargos, renovación e imagen, con vista por trabajador, matriz por cargo y exportación a Excel y PDF.</li>
+   <li><b>1.5</b> (08-12-2026): en el DS 44, el avance por trabajador se ve en verde si todos están al día y en rojo si falta alguno, con los nombres de quienes faltan; la pestaña EPP permite marcar a qué trabajadores corresponde cada entrega; corregido un error por el que la información por trabajador podía quedar desactualizada al cambiar entre Administración y Vista empresa.</li>
+   <li><b>1.4</b> (08-12-2026): logo de Cero Riesgo en el encabezado; módulo Trabajadores (nómina, importación desde Excel, ficha por trabajador con semáforo de IRL, EPP, capacitación, RIOHS y difusiones, y registros firmados que se asignan a varios trabajadores a la vez); pestaña Procedimientos con el avance de difusión de cada PTS; el DS 44 muestra el avance por trabajador.</li>
+   <li><b>1.3</b> (08-12-2026): nuevas pestañas Ley 16.744 y DS 594 con desglose de cumplimiento igual al del DS 44; se quitan las pestañas IRL y Matriz de riesgo (sus documentos pasan al DS 44: IRL al art. 15 y matriz al art. 7).</li>
+   <li><b>1.2</b> (08-12-2026): pestaña DS 44 con listado de cumplimiento artículo por artículo (Cumple, No cumple, Pendiente, No aplica), porcentaje de cumplimiento y documentos adjuntos por requisito; nueva pestaña EPP; campo N° de trabajadores para filtrar los requisitos según el tamaño de la empresa.</li>
+   <li><b>1.1</b> (08-12-2026): contacto y teléfono en campos separados; historial de documentos a la vista con fecha de carga; corregido el contador en 0 al crear una empresa; nuevas secciones por empresa: Documentos, IRL, Matriz de riesgo y DS 44.</li>
+   <li><b>1.0</b> (08-12-2026): versión inicial desde cero: empresas con clave de acceso propia, carga de documentos por tipo, vista empresa y modo de prueba local.</li>
+  </ul></details></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['Procedimiento de trabajo seguro (PTS)','Matriz de riesgos (MIPER)','Programa de trabajo preventivo','Plan de emergencia','Reglamento interno (RIOHS)','Capacitaciones y charlas','Inspecciones','Investigación de accidentes','Otros'];
+const MODS=[{k:'docs',n:'Documentos'},{k:'trab',n:'Trabajadores'},{k:'pts',n:'Procedimientos'},{k:'ds44',n:'DS 44'},{k:'ley',n:'Ley 16.744'},{k:'ds594',n:'DS 594'},{k:'epp',n:'EPP'}];
+const CATS_GEN=CATS.filter(c=>!c.startsWith('Matriz')&&!c.startsWith('Procedimiento'));
+const docMod=d=>({irl:'ds44',miper:'ds44'})[d.modulo]||((!d.modulo||d.modulo==='docs')&&String(d.categoria||'').startsWith('Procedimiento de trabajo seguro')?'pts':d.modulo||'docs');
+let tab='docs';
+const REQS=[
+ {id:'r01',art:'Art. 7',t:'Matriz de identificación de peligros y evaluación de riesgos (MIPER)',d:'Con enfoque de género, disponible en los lugares de trabajo e informada. Revisión al menos anual o ante cambios, accidentes o enfermedades profesionales.',ap:n=>true},
+ {id:'r02',art:'Art. 8',t:'Programa de trabajo preventivo',d:'Escrito, fechado y aprobado por el representante legal, dentro de 30 días desde la matriz. Difundido antes de implementarse y con copia al Comité Paritario.',ap:n=>true},
+ {id:'r03',art:'Art. 13',t:'Procedimiento y capacitación de EPP',d:'Procedimiento de uso, mantención y reposición de EPP. Capacitación de al menos 1 hora, anual y al ingreso o cambio de EPP, con registro.',ap:n=>true},
+ {id:'r04',art:'Art. 14',t:'Evaluación de cumplimiento del programa',d:'Evaluación al menos anual del cumplimiento del programa de trabajo preventivo y medidas correctivas.',ap:n=>true},
+ {id:'r05',art:'Art. 15',t:'Información de riesgos laborales (IRL)',d:'Entregada antes de iniciar labores y ante cambios de procesos, tecnologías o materiales.',ap:n=>true},
+ {id:'r06',art:'Art. 16',t:'Capacitación en seguridad y salud',d:'Curso de al menos 8 horas, con periodicidad definida en el programa y no superior a 2 años. Con enfoque de género.',ap:n=>true},
+ {id:'r07',art:'Art. 19',t:'Plan de emergencia y simulacro',d:'Uno o más planes de emergencia, ensayados al menos una vez al año con un simulacro.',ap:n=>true},
+ {id:'r08',art:'Art. 20',t:'Coordinación con contratistas',d:'Información mutua de riesgos, medidas preventivas y planes de emergencia con las empresas que comparten el lugar de trabajo.',ap:n=>true},
+ {id:'r09',art:'Arts. 56 a 58',t:'Reglamento Interno de Higiene y Seguridad (RIOHS)',d:'Ejemplar gratuito a cada trabajador, difundido 30 días antes de regir y revisado al menos una vez al año.',ap:n=>true},
+ {id:'r10',art:'Arts. 62 y 63',t:'Mapa de riesgos',d:'Visible para los trabajadores y actualizado cada vez que cambie la matriz.',ap:n=>true},
+ {id:'r11',art:'Art. 67',t:'Vigilancia de salud',d:'Si existen agentes que puedan causar enfermedad profesional: evaluación y solicitud de ingreso al programa de vigilancia del organismo administrador.',ap:n=>true},
+ {id:'r12',art:'Art. 71',t:'Investigación de accidentes e incidentes',d:'Investigación de accidentes, incidentes peligrosos y enfermedades profesionales, con enfoque de género.',ap:n=>true},
+ {id:'r13',art:'Arts. 72 y 74',t:'Respaldo documental y registros por sexo',d:'Toda la gestión respaldada documentalmente, de preferencia en formato electrónico, con registros diferenciados por sexo.',ap:n=>true},
+ {id:'r14',art:'Art. 64',t:'Sistema de gestión mínimo (hasta 25 trabajadores)',d:'Política de seguridad y salud en el trabajo, matriz de riesgos y programa de trabajo preventivo.',ap:n=>n<=25},
+ {id:'r15',art:'Art. 22',t:'Sistema de gestión de SST',d:'Política, organización, planificación, evaluación o auditoría periódica y mejora continua. Verificar si la normativa lo exige a la empresa.',ap:n=>n>25},
+ {id:'r16',art:'Art. 66',t:'Delegado de Seguridad y Salud',d:'Empresas de 10 a 25 trabajadores sin Comité Paritario: elección en asamblea con acta, por hasta 2 años.',ap:n=>n>=10&&n<=25},
+ {id:'r17',art:'Arts. 23 a 43',t:'Comité Paritario de Higiene y Seguridad',d:'Más de 25 trabajadores: acta de constitución registrada en la Dirección del Trabajo dentro de 15 días hábiles y actas de reuniones mensuales.',ap:n=>n>25},
+ {id:'r18',art:'Art. 65',t:'Persona capacitada en prevención',d:'Hasta 100 trabajadores: solicitar al organismo administrador la capacitación de una persona en prevención de riesgos.',ap:n=>n<=100},
+ {id:'r19',art:'Arts. 50 a 52',t:'Departamento de Prevención de Riesgos',d:'Más de 100 trabajadores: departamento dirigido por un experto, con informes mensuales y uno anual.',ap:n=>n>100},
+ {id:'r20',art:'Art. 73',t:'Registros y tasas de accidentabilidad',d:'Registro de incidentes, accidentes y enfermedades profesionales; tasa de accidentabilidad, frecuencia mensual y gravedad semestral.',ap:n=>n>100},
+ {id:'r21',art:'Art. 75',t:'Tasa anual de accidentabilidad',d:'Empresas sin Departamento de Prevención: tasa anual de accidentabilidad y registro de accidentes y enfermedades profesionales.',ap:n=>n<=100}];
+const ESTADOS=[['pend','Pendiente'],['ok','Cumple'],['no','No cumple'],['na','No aplica']];
+const LEY=[
+ {id:'l01',art:'Arts. 8 y 12',t:'Adhesión a un organismo administrador',d:'Empresa adherida al ISL o a una mutualidad. Respaldo: certificado de adhesión vigente.',ap:n=>true},
+ {id:'l02',art:'Arts. 15 y 16',t:'Cotización básica y adicional diferenciada al día',d:'Pago mensual del seguro de la ley. Respaldo: certificado de cotizaciones pagadas y tasa vigente.',ap:n=>true},
+ {id:'l03',art:'Art. 66',t:'Comité Paritario de Higiene y Seguridad',d:'Obligatorio en toda empresa, faena, sucursal o agencia con más de 25 trabajadores.',ap:n=>n>25},
+ {id:'l04',art:'Art. 66',t:'Departamento de Prevención de Riesgos',d:'Empresas mineras, industriales o comerciales con más de 100 trabajadores, dirigido por un experto en prevención.',ap:n=>n>100},
+ {id:'l05',art:'Art. 66 bis',t:'Gestión de contratistas y subcontratistas',d:'Empresa principal: vigilar el cumplimiento de contratistas y subcontratistas; en obras o faenas con más de 50 trabajadores, sistema de gestión y reglamento especial para contratistas. Verificar si aplica.',ap:n=>true},
+ {id:'l06',art:'Art. 67',t:'Reglamento Interno de Higiene y Seguridad al día',d:'Reglamento vigente y actualizado, con las sanciones por no usar EPP o no cumplir normas de seguridad.',ap:n=>true},
+ {id:'l07',art:'Art. 68',t:'Medidas prescritas por el organismo administrador o la autoridad',d:'Implementar las medidas de higiene y seguridad indicadas. Respaldo: cartas o informes de prescripción y su cierre.',ap:n=>true},
+ {id:'l08',art:'Art. 68',t:'Entrega gratuita de EPP',d:'Equipos e implementos de protección entregados sin costo para el trabajador. Respaldo: registro de entrega firmado.',ap:n=>true},
+ {id:'l09',art:'Art. 71',t:'Reubicación por enfermedad profesional',d:'Trabajadores afectados por enfermedad profesional trasladados a otras labores sin riesgo, sin rebaja de remuneraciones.',ap:n=>true},
+ {id:'l10',art:'Art. 76',t:'Denuncia de accidentes y enfermedades (DIAT / DIEP)',d:'Denuncia inmediata al organismo administrador de todo accidente o enfermedad que pueda causar incapacidad o muerte.',ap:n=>true},
+ {id:'l11',art:'Art. 76',t:'Accidentes graves o fatales',d:'Aviso inmediato a la Inspección del Trabajo y a la Seremi de Salud, y suspensión de las faenas afectadas hasta la verificación del fiscalizador. Respaldo: procedimiento y registros.',ap:n=>true}];
+const D594=[
+ {id:'d01',art:'Arts. 3 a 11',t:'Condiciones del lugar de trabajo',d:'Pisos sólidos y antideslizantes, paredes y cielos en buen estado, pasillos libres, orden, limpieza y control de plagas.',ap:n=>true},
+ {id:'d02',art:'Arts. 12 a 15',t:'Agua potable',d:'Agua potable para consumo y aseo. En faenas transitorias, suministro con control diario de cloro residual.',ap:n=>true},
+ {id:'d03',art:'Arts. 16 a 20 y 26',t:'Residuos industriales y aguas servidas',d:'Sin vertido de sustancias peligrosas; autorización sanitaria para acumular, tratar o disponer residuos y declaración de residuos.',ap:n=>true},
+ {id:'d04',art:'Arts. 21 a 25',t:'Servicios higiénicos',d:'Excusados y lavatorios separados por sexo, en número según la tabla del art. 23, a no más de 75 m del área de trabajo.',ap:n=>true},
+ {id:'d05',art:'Art. 21',t:'Duchas',d:'Duchas con agua fría y caliente cuando hay contacto con sustancias tóxicas o suciedad corporal.',ap:n=>true},
+ {id:'d06',art:'Art. 27',t:'Vestidores y casilleros',d:'Cuando la labor exige cambio de ropa: vestidor separado por sexo y un casillero por trabajador (dos si hay tóxicos).',ap:n=>true},
+ {id:'d07',art:'Arts. 28 a 31',t:'Comedor',d:'Comedor aislado de las áreas de trabajo, con mesas, sillas lavables, agua para aseo y medios para refrigerar y calentar alimentos.',ap:n=>true},
+ {id:'d08',art:'Arts. 32 a 35',t:'Ventilación',d:'Ventilación natural o mecánica; mínimo 10 m³ por trabajador y captación de contaminantes en su origen.',ap:n=>true},
+ {id:'d09',art:'Arts. 36 a 41 y 43',t:'Condiciones generales de seguridad',d:'Máquinas con protecciones, instalaciones eléctricas y de gas según norma, vías de evacuación expeditas y vehículos con alarma de retroceso.',ap:n=>true},
+ {id:'d10',art:'Art. 37',t:'Señalización',d:'Señalización de zonas de peligro, vías de escape, zonas de seguridad y uso obligatorio de EPP.',ap:n=>true},
+ {id:'d11',art:'Art. 42',t:'Almacenamiento de sustancias peligrosas',d:'Bodega adecuada, sustancias identificadas, hojas de datos de seguridad y plan de emergencia en el recinto.',ap:n=>true},
+ {id:'d12',art:'Art. 44',t:'Programa de prevención de incendios',d:'Control de cargas combustibles y fuentes de ignición, prohibición de fumar en zonas de riesgo y procedimientos para trabajos en caliente.',ap:n=>true},
+ {id:'d13',art:'Arts. 45 a 47 y 49',t:'Extintores',d:'Extintores certificados, del tipo adecuado, en cantidad según superficie, señalizados, de fácil acceso y a no más de 1,30 m de altura.',ap:n=>true},
+ {id:'d14',art:'Art. 48',t:'Capacitación en uso de extintores',d:'Todo el personal capacitado en el uso de extintores. Respaldo: registro de capacitación.',ap:n=>true},
+ {id:'d15',art:'Art. 51',t:'Mantención de extintores',d:'Revisión y mantención al menos una vez al año, registrada en la etiqueta del extintor.',ap:n=>true},
+ {id:'d16',art:'Arts. 53 y 54',t:'Elementos de protección personal',d:'EPP gratuitos, adecuados al riesgo, certificados y con instrucción de uso.',ap:n=>true},
+ {id:'d17',art:'Arts. 55 a 69',t:'Agentes químicos',d:'Exposición bajo los límites permisibles ponderados, temporales y absolutos. Respaldo: evaluaciones ambientales.',ap:n=>true},
+ {id:'d18',art:'Arts. 70 a 82',t:'Ruido',d:'Exposición bajo 85 dB(A) en 8 horas y 95 dB(C) peak para ruido impulsivo. Respaldo: evaluación de ruido.',ap:n=>true},
+ {id:'d19',art:'Arts. 83 a 94',t:'Vibraciones',d:'Vibración de cuerpo entero y mano-brazo bajo los límites. Respaldo: evaluación.',ap:n=>true},
+ {id:'d20',art:'Art. 95',t:'Trabajos de digitación',d:'Máximo 8 horas diarias y 40 semanales, con 5 minutos de descanso cada 20 minutos de digitación continua.',ap:n=>true},
+ {id:'d21',art:'Arts. 96 a 102',t:'Calor y frío',d:'Evaluación de exposición a calor (índice TGBH) y medidas para exposición al frío.',ap:n=>true},
+ {id:'d22',art:'Arts. 103 a 106',t:'Iluminación',d:'Niveles mínimos de iluminación según la tarea. Respaldo: medición de iluminación.',ap:n=>true},
+ {id:'d23',art:'Arts. 107 a 110',t:'Radiaciones',d:'Radiación láser, microondas, ultravioleta (incluye trabajo al aire libre) e ionizante bajo los límites.',ap:n=>true},
+ {id:'d24',art:'Arts. 111 a 116',t:'Límites de tolerancia biológica',d:'Vigilancia biológica cuando la sustancia tiene indicador; acciones inmediatas si se superan los límites.',ap:n=>true}];
+const NORMAS={ds44:{n:'DS 44',ref:'el texto del DS 44 (2024)',reqs:REQS,doc:'ds44/estado',size:true},ley:{n:'Ley 16.744',ref:'el texto de la Ley 16.744',reqs:LEY,doc:'cumpl/ley',size:true},ds594:{n:'DS 594',ref:'el texto del DS 594',reqs:D594,doc:'cumpl/ds594',size:false}};
+const reqOf=d=>d.req||(d.modulo==='irl'?'r05':d.modulo==='miper'?'r01':'');
+let chk={},unsubCk=[];
+function normaHTML(k,list,state,n,admin){
+  const NO=NORMAS[k],R=NO.reqs;
+  const known=NO.size&&n!=null&&n!==''&&!isNaN(n),N=Number(n);
+  const aplica=R.filter(r=>!known||r.ap(N)),fuera=R.filter(r=>known&&!r.ap(N));
+  const st=r=>state?.[r.id]?.estado||'pend',ev=aplica.filter(r=>st(r)!=='na');
+  const c=ev.filter(r=>st(r)==='ok').length,nc=ev.filter(r=>st(r)==='no').length,p=ev.length-c-nc,pct=ev.length?Math.round(c*100/ev.length):0;
+  const fila2=r=>{const ds=list.filter(d=>reqOf(d)===r.id),e=st(r);
+    const ak=k==='ds44'&&({r05:'irl',r03:'epp',r06:'cap',r09:'riohs'})[r.id];let auto='';
+    if(ak){const c=ctx(admin),act=activos(c);if(act.length){const falt=act.filter(w=>estadoTrab(w,c)[ak]!=='ok'),ok=act.length-falt.length;
+      auto=`<small class="auto ${falt.length?'mal':'bien'}">Por trabajador: ${ok} de ${act.length} al día${falt.length?' · Falta: '+esc(falt.slice(0,5).map(w=>w.nombre).join(', '))+(falt.length>5?` y ${falt.length-5} más`:''):''}</small>`}}
+    return `<div class="req"><div class="art">${esc(r.art)}</div><div><b>${esc(r.t)}</b><small>${esc(r.d)}</small>${auto}${state?.[r.id]?.obs?`<small><i>${esc(state[r.id].obs)}</i></small>`:''}
+     ${ds.map(d=>fila(d,admin)).join('')}${admin?`<button class="sm" data-adj="${r.id}" style="margin-top:8px">+ Adjuntar documento</button>`:''}</div>
+     <div>${admin?`<select data-st="${r.id}" class="st st-${e}">${ESTADOS.map(([k,v])=>`<option value="${k}"${k===e?' selected':''}>${v}</option>`).join('')}</select>`:`<span class="st st-${e}">${ESTADOS.find(x=>x[0]===e)[1]}</span>`}</div></div>`};
+  const otros=list.filter(d=>!R.some(r=>r.id===reqOf(d)));
+  return `<div class="dsum"><div class="big">${pct}%</div><div><b>Cumplimiento ${esc(NO.n)}</b><br><span class="note">${c} cumple · ${nc} no cumple · ${p} pendiente${p===1?'':'s'} · ${aplica.length} requisitos aplican</span>
+    <div class="bar"><i style="width:${ev.length?c*100/ev.length:0}%;background:#1f9d63"></i><i style="width:${ev.length?nc*100/ev.length:0}%;background:var(--red)"></i></div></div></div>
+   ${known||!NO.size?'':'<p class="msg">Indica el N° de trabajadores en los datos de la empresa para mostrar solo los requisitos que aplican según su tamaño.</p>'}
+   ${aplica.map(fila2).join('')}
+   ${otros.length?`<div class="cat"><h3>Otros documentos ${esc(NO.n)} <span>${otros.length}</span></h3>${otros.map(d=>fila(d,admin)).join('')}</div>`:''}
+   ${fuera.length?`<details style="margin-top:18px"><summary class="note" style="cursor:pointer">${fuera.length} requisitos no aplican por tamaño (${N} trabajadores)</summary>${fuera.map(r=>`<div class="req" style="opacity:.6"><div class="art">${esc(r.art)}</div><div><b>${esc(r.t)}</b><small>${esc(r.d)}</small></div><div></div></div>`).join('')}</details>`:''}
+   <p class="note" style="margin-top:16px">Listado de referencia según ${esc(NO.ref)}. Revísalo con tu criterio profesional.</p>`;
+}
+function bindNorma(clave){
+  const k=tab;if(!NORMAS[k])return;
+  app.querySelectorAll('[data-st]').forEach(s=>s.onchange=async()=>{const id=s.dataset.st,cur={...(chk[k]||{})};cur[id]={...(cur[id]||{}),estado:s.value,fecha:Date.now()};chk[k]=cur;s.className='st st-'+s.value;
+    try{await db.doc('portales/'+clave+'/'+NORMAS[k].doc).set({items:cur})}catch(x){aviso('No se pudo guardar el estado.',1)}});
+  app.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{$('#fd').hidden=false;const r=NORMAS[k].reqs.find(x=>x.id===b.dataset.adj);$('#dReq').value=r.id;$('#dTit').value=$('#dTit').value||r.t;$('#fd').scrollIntoView({behavior:'smooth',block:'start'})});
+}
+const RAW=['application/pdf','image/png','image/jpeg','image/webp','image/gif'];
+const app=$('#app');
+let db=null,assets=null,dl=null,isAdmin=false,mode='admin';
+let empresas=[],sel=null,docs=[],unsubDocs=null,unsubEmp=null,filtro='Todos',busca='';
+let portal={clave:null,info:null,docs:[]};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtF=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'-'+m+'-'+y};
+const fmtB=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const ext=n=>(n.split('.').pop()||'').slice(0,4).toUpperCase();
+const nuevaClave=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(16));let s='';r.forEach((v,i)=>{s+=a[v%32];if(i%4==3&&i<15)s+='-'});return s};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const folder='<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 18h38l8 9h58v55H8Z" fill="#0b4a3a"/><path d="M8 34h104v48H8Z" fill="#14644f"/><rect x="48" y="46" width="24" height="24" rx="3" fill="#ffd400"/><path d="M54 58l4 4 8-8" fill="none" stroke="#0b4a3a" stroke-width="3"/></svg>';
+
+/* ---------- ADMIN ---------- */
+function renderAdmin(){
+  const e=sel&&empresas.find(x=>x.id===sel);
+  app.innerHTML=`<div class="grid">
+   <section class="panel"><div class="ph"><h2>Empresas</h2><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="sm" id="home"${e?'':' hidden'}>Resumen</button><button class="pri sm" id="nueva">+ Nueva</button></div></div>
+    <div id="fEmp" hidden></div>
+    ${empresas.length?`<ul class="list">${empresas.map(x=>`<li><button data-e="${esc(x.id)}" class="${x.id===sel?'on':''}"><span>${esc(x.nombre)}<br><small>${esc(x.rut||x.rubro||'')}</small></span><span aria-hidden="true">›</span></button></li>`).join('')}</ul>`
+     :`<div class="empty">${folder}<p>Aún no hay empresas.<br>Crea la primera con <b>+ Nueva</b>.</p></div>`}
+   </section>
+   <section id="rSec">${e?detalle(e):resumenHTML()}</section>
+  </div>`;
+  $('#nueva').onclick=()=>formEmp();
+  $('#home').onclick=()=>{sel=null;[unsubDocs,unsubT,unsubR,unsubE].forEach(f=>f&&f());unsubCk.forEach(f=>f());unsubCk=[];renderAdmin();cargarResumen()};
+  if(!e){bindResumen();if(!resumen&&empresas.length)cargarResumen()}
+  app.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>elegir(b.dataset.e));
+  if(e)bindDetalle(e);
+}
+function formEmp(e){
+  const box=e?$('#editBox'):$('#fEmp');box.hidden=false;
+  box.innerHTML=`<form class="form" id="fe">
+   <label class="full">Nombre de la empresa *<input id="eNom" required value="${esc(e?.nombre)}"></label>
+   <label>RUT<input id="eRut" value="${esc(e?.rut)}" placeholder="76.123.456-7"></label>
+   <label>Rubro<input id="eRub" value="${esc(e?.rubro)}"></label>
+   <label>Persona de contacto<input id="eCon" value="${esc(e?.contacto)}" placeholder="Nombre y cargo"></label>
+   <label>Teléfono<input id="eTel" type="tel" value="${esc(e?.telefono)}" placeholder="+56 9 1234 5678"></label>
+   <label>Correo<input id="eMail" type="email" value="${esc(e?.correo)}"></label>
+   <label>N° de trabajadores<input id="eTra" type="number" min="0" inputmode="numeric" value="${esc(e?.trabajadores)}"></label>
+   <div class="row full"><button class="pri" type="submit">${e?'Guardar cambios':'Crear empresa'}</button><button type="button" id="eCan">Cancelar</button></div></form>`;
+  $('#eCan').onclick=()=>{box.hidden=true;box.innerHTML=''};
+  $('#fe').onsubmit=async ev=>{ev.preventDefault();
+    const d={nombre:$('#eNom').value.trim(),rut:$('#eRut').value.trim(),rubro:$('#eRub').value.trim(),contacto:$('#eCon').value.trim(),telefono:$('#eTel').value.trim(),correo:$('#eMail').value.trim(),trabajadores:$('#eTra').value===''?'':Number($('#eTra').value)};
+    if(!d.nombre)return;
+    try{
+      if(e){await db.doc('admin/registro/empresas/'+e.id).update(d);await db.doc('portales/'+e.clave+'/info/empresa').set({nombre:d.nombre,rut:d.rut,rubro:d.rubro,trabajadores:d.trabajadores});}
+      else{const clave=nuevaClave(),ref=db.collection('admin/registro/empresas').doc();
+        await ref.set({...d,clave,creado:Date.now()});await db.doc('portales/'+clave+'/info/empresa').set({nombre:d.nombre,rut:d.rut,rubro:d.rubro,trabajadores:d.trabajadores});box.hidden=true;document.activeElement?.blur();return elegir(ref.id);}
+      box.hidden=true;document.activeElement?.blur();renderAdmin();
+    }catch(err){aviso('No se pudo guardar la empresa ('+(err.code||'error')+').',1)}
+  };
+}
+function detalle(e){
+  const m=MODS.find(x=>x.k===tab),isT=tab==='trab';
+  const btns=isT?`<button class="sm" id="tNew">+ Trabajador</button><button class="sm" id="tImp">Importar Excel</button><button class="pri sm" id="tReg">+ Registro firmado</button>`
+   :tab==='epp'?`<button class="sm" id="eNew">+ EPP</button><button class="sm" id="tReg">+ Registrar entrega</button><button class="pri sm" id="abrir">+ Cargar documento</button>`
+   :tab==='pts'?`<button class="sm" id="tReg">+ Registrar difusión</button><button class="pri sm" id="abrir">+ Cargar procedimiento</button>`:`<button class="pri sm" id="abrir">+ Cargar documento</button>`;
+  return `<div class="head"><div><h2>${esc(e.nombre)}</h2><p class="meta">${esc([e.rut,e.rubro,e.trabajadores!==''&&e.trabajadores!=null?e.trabajadores+' trabajadores':'',e.contacto,e.telefono,e.correo].filter(Boolean).join(' · '))||'Sin datos adicionales'}</p></div>
+   <div class="row"><button class="sm pri" id="inf">Informe PDF</button><button class="sm" id="edit">Editar datos</button><button class="sm del" id="delE">Eliminar empresa</button></div></div>
+   <div id="editBox" class="panel" hidden style="margin-bottom:16px"></div><div id="cfE"></div>
+   <div class="panel" style="padding:16px 18px;margin-bottom:20px"><p style="margin:0 0 8px">${FB?'Código interno de la carpeta de esta empresa (las empresas entran con su correo y contraseña):':'Clave de acceso de esta empresa. Entrégasela junto con el enlace de la página:'}</p>
+    <div class="row"><span class="key"><span id="kv">${esc(e.clave)}</span><button class="sm" id="cp">Copiar</button></span></div></div>
+   ${FB?`<div class="panel" style="padding:16px 18px;margin-bottom:20px"><div class="row" style="justify-content:space-between"><b>Usuarios con acceso a esta empresa</b><button class="sm" id="uNew">+ Usuario</button></div><div id="uBox"><p class="note">Cargando…</p></div><div id="uForm"></div></div>`:''}
+   <div id="alBox">${alertasHTML(ctx(true))}</div>
+   <div id="modsBox">${modsHTML(docs,activos(ctx(true)).length)}</div>
+   <section class="panel" style="border-top:0;border-radius:0 0 12px 12px">
+    <div class="ph"><h2>${esc(m.n)}${isT||tab==='epp'?'':' · historial'} <span class="note" id="nDocs">(${cuenta(true)})</span></h2><div class="row">${btns}</div></div>
+    <div id="formBox" hidden style="border-bottom:1px solid var(--line);background:var(--soft)"></div>
+    ${isT?'':`<form class="form" id="fd" hidden style="border-bottom:1px solid var(--line);background:var(--soft)">
+     <label class="full">Archivo * <input id="dFile" type="file" required></label>
+     <label class="full">Nombre del documento *<input id="dTit" required placeholder="${tab==='pts'?'Ej.: PTS Trabajo en altura':'Nombre del documento'}"></label>
+     ${NORMAS[tab]?`<label class="full">Requisito ${esc(NORMAS[tab].n)}<select id="dReq">${NORMAS[tab].reqs.map(r=>`<option value="${r.id}">${esc(r.art+' · '+r.t)}</option>`).join('')}<option value="">Otro documento ${esc(NORMAS[tab].n)}</option></select></label>`:''}
+     ${tab==='docs'?`<label>Tipo de documento<select id="dCat">${CATS_GEN.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>`:''}
+     <label>Fecha<input id="dFec" type="date" value="${today()}"></label>
+     ${tab==='epp'&&activos(ctx(true)).length?`<div class="full">${eppCat.length?`<b>¿Qué EPP se entregaron?</b><div class="wlist eppsel">${eppCat.map(i=>`<label class="wck"><input type="checkbox" value="${esc(i.id)}"> ${esc(i.nombre)}</label>`).join('')}</div>`:''}
+      <b>¿A qué trabajadores corresponde esta entrega de EPP?</b> <small class="note">Opcional. Queda registrada en la ficha de cada uno.</small>
+      <div class="row" style="margin-top:6px"><button type="button" class="sm" id="eAll">Marcar todos</button></div>
+      <div class="wlist">${activos(ctx(true)).map(w=>`<label class="wck"><input type="checkbox" value="${esc(w.id)}"> ${esc(w.nombre)} <small>${esc(w.cargo||'')}</small></label>`).join('')}</div></div>`:''}
+     <label>Versión / revisión<input id="dVer" placeholder="Rev. 0"></label>
+     <label>Vence el (opcional)<input id="dVen" type="date"></label>
+     <label class="full">Observaciones<input id="dObs"></label>
+     <div class="full"><progress id="dPr" hidden></progress><div id="dMsg"></div><div class="row"><button class="pri" type="submit" id="dGo">Cargar en ${esc(m.n)}</button><button type="button" id="dCan">Cerrar</button></div></div>
+    </form>`}
+    <div id="docsBox" style="padding:0 18px 18px">${contenido(true,e)}</div></section>`;
+}
+function bindDetalle(e){
+  $('#edit').onclick=()=>formEmp(e);
+  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(e.clave);$('#cp').textContent='Copiada'}catch(x){$('#cp').textContent='Selecciona y copia'}};
+  $('#delE').onclick=()=>{$('#cfE').innerHTML=`<div class="confirm">¿Eliminar <b>${esc(e.nombre)}</b> y sus ${docs.length} documentos? No se puede deshacer. <div class="row" style="margin-top:8px"><button class="sm del" id="okE">Sí, eliminar</button><button class="sm" id="noE">Cancelar</button></div></div>`;
+    $('#noE').onclick=()=>$('#cfE').innerHTML='';
+    $('#okE').onclick=async()=>{try{for(const d of docs){await borrarDoc(e.clave,d,true)}for(const w of trab)await db.doc('portales/'+e.clave+'/trab/'+w.id).delete();for(const r of regs){await db.doc('portales/'+e.clave+'/regs/'+r.id).delete();if(r.archivo?.id&&assets)assets.delete(r.archivo.id).catch(()=>{})}await db.doc('portales/'+e.clave+'/info/empresa').delete();await db.doc('admin/registro/empresas/'+e.id).delete();sel=null;docs=[];renderAdmin()}catch(x){aviso('No se pudo eliminar ('+(x.code||'error')+').',1)}};
+  };
+  if($('#fd')){$('#abrir').onclick=()=>{cerrarForm();$('#fd').hidden=false;$('#dFile').focus()};
+  $('#dCan').onclick=()=>{$('#fd').hidden=true};
+  $('#dFile').onchange=()=>{const f=$('#dFile').files[0];if(f&&!$('#dTit').value)$('#dTit').value=f.name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ')};
+  $('#fd').onsubmit=ev=>{ev.preventDefault();subir(e)};}
+  if($('#eAll'))$('#eAll').onclick=()=>{const cks=[...document.querySelectorAll('#fd .wlist:not(.eppsel) .wck input')],all=cks.every(x=>x.checked);cks.forEach(x=>x.checked=!all);$('#eAll').textContent=all?'Marcar todos':'Desmarcar todos'};
+  if($('#tNew'))$('#tNew').onclick=()=>formTrab();
+  if($('#eNew'))$('#eNew').onclick=()=>{if($('#fd'))$('#fd').hidden=true;formEpp()};
+  if(FB){$('#uNew').onclick=()=>formUsuario(e);cargarUsuarios(e)}
+  $('#inf').onclick=()=>pdfInforme(ctx(true),e,chk,$('#inf'));
+  bindEpp(true);
+  if($('#tImp'))$('#tImp').onclick=()=>formImport();
+  if($('#tReg'))$('#tReg').onclick=()=>{if($('#fd'))$('#fd').hidden=true;formReg(tab==='pts'?{tipo:'dif'}:{})};
+  bindTrab(true);
+  bindNorma(e.clave);
+  bindDocs(e.clave,true);
+}
+async function subir(e){
+  const f=$('#dFile').files[0],m=$('#dMsg');if(!f)return;
+  const ids=tab==='epp'?[...document.querySelectorAll('#fd .wlist:not(.eppsel) .wck input:checked')].map(x=>x.value):[];
+  const epps=tab==='epp'?[...document.querySelectorAll('#fd .eppsel input:checked')].map(x=>x.value):[];
+  const meta={titulo:$('#dTit').value.trim(),req:NORMAS[tab]?$('#dReq').value:'',cat:tab==='docs'?$('#dCat').value:'',fecha:$('#dFec').value,version:$('#dVer').value.trim(),obs:$('#dObs').value.trim(),vence:$('#dVen').value};
+  const raw=FB||RAW.includes(f.type);
+  if(f.size>(raw?32e6:23e6)){m.innerHTML=`<p class="msg err">El archivo pesa ${fmtB(f.size)}; el máximo es ${raw?'32':'23'} MB.</p>`;return}
+  if(!assets){m.innerHTML='<p class="msg err">Esta vista no permite subir archivos.</p>';return}
+  $('#dGo').disabled=true;$('#dPr').hidden=false;m.innerHTML='<p class="msg">Subiendo…</p>';
+  try{
+    let blob=f,type=f.type;
+    if(!raw){const b64=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=ko;r.readAsDataURL(f)});blob=new Blob([b64],{type:'text/plain'});type='text/plain'}
+    const up=await assets.upload(blob,{type,nombre:f.name});
+    await db.collection('portales/'+e.clave+'/docs').add({titulo:meta.titulo,modulo:tab,req:meta.req,categoria:tab==='docs'?meta.cat:tab==='pts'?'Procedimiento de trabajo seguro (PTS)':MODS.find(x=>x.k===tab).n,fecha:meta.fecha,version:meta.version,obs:meta.obs,vence:meta.vence,
+      archivo:{id:up.id,nombre:f.name,tipo:f.type||'',tam:f.size,b64:!raw},subido:Date.now()});
+    if(ids.length)await db.collection('portales/'+e.clave+'/regs').add({tipo:'epp',pts:'',epps,fecha:meta.fecha,titulo:meta.titulo,trabajadores:ids,archivo:{id:up.id,nombre:f.name,tipo:f.type||'',tam:f.size,b64:!raw},compartido:true,subido:Date.now()});
+    if($('#fd')){$('#fd').reset();$('#dFec').value=today();$('#fd').hidden=true}if($('#dMsg'))$('#dMsg').innerHTML='';aviso(ids.length?'Entrega de EPP cargada y registrada para '+ids.length+' trabajador'+(ids.length===1?'':'es')+'.':'Documento cargado. Ya aparece en el historial.');
+  }catch(x){m.innerHTML=`<p class="msg err">No se pudo cargar (${esc(x.code||'error')}). Intenta de nuevo.</p>`}
+  if($('#dGo')){$('#dGo').disabled=false;$('#dPr').hidden=true}
+}
+async function borrarDoc(clave,d,silent){
+  await db.doc('portales/'+clave+'/docs/'+d.id).delete();
+  try{if(d.archivo?.id&&assets)await assets.delete(d.archivo.id)}catch(x){}
+}
+function modsHTML(list,nt){return `<div class="mods" role="tablist">${MODS.map(x=>`<button role="tab" data-m="${x.k}" class="${x.k===tab?'on':''}">${esc(x.n)} <span>${x.k==='trab'?nt:list.filter(d=>docMod(d)===x.k).length}</span></button>`).join('')}</div>`}
+function bindMods(admin){app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{tab=b.dataset.m;filtro='Todos';busca='';fichaId=null;qt='';admin?renderAdmin():renderPortal()})}
+function refreshDocs(clave){const b=$('#docsBox');if(!b)return renderAdmin();const e=empresas.find(x=>x.id===sel);b.innerHTML=contenido(true,e);$('#nDocs').textContent='('+cuenta(true)+')';$('#modsBox').innerHTML=modsHTML(docs,activos(ctx(true)).length);bindDocs(clave,true);bindNorma(clave);bindTrab(true);bindEpp(true);const al=$('#alBox');if(al)al.innerHTML=alertasHTML(ctx(true))}
+function elegir(id){
+  sel=id;docs=[];chk={};trab=[];regs=[];eppCat=[];eppView='cat';if(unsubE)unsubE();fichaId=null;qt='';filtro='Todos';busca='';tab='docs';if(unsubT)unsubT();if(unsubR)unsubR();if(unsubDocs)unsubDocs();unsubCk.forEach(f=>f());unsubCk=[];
+  const e=empresas.find(x=>x.id===id);renderAdmin();
+  unsubDocs=db.collection('portales/'+e.clave+'/docs').orderBy('subido','desc').onSnapshot(s=>{docs=s.docs.map(d=>({id:d.id,...d.data()}));if(mode==='admin'&&sel===id)refreshDocs(e.clave)},err=>aviso('No se pudieron leer los documentos.',1));
+  unsubT=db.collection('portales/'+e.clave+'/trab').orderBy('nombre').onSnapshot(s=>{trab=s.docs.map(d=>({id:d.id,...d.data()}));if(mode==='admin'&&sel===id)refreshDocs(e.clave)},errLect);
+  unsubE=db.collection('portales/'+e.clave+'/epp').orderBy('nombre').onSnapshot(s=>{eppCat=s.docs.map(d=>({id:d.id,...d.data()}));if(mode==='admin'&&sel===id)refreshDocs(e.clave)},errLect);
+  unsubR=db.collection('portales/'+e.clave+'/regs').orderBy('fecha','desc').onSnapshot(s=>{regs=s.docs.map(d=>({id:d.id,...d.data()}));if(mode==='admin'&&sel===id)refreshDocs(e.clave)},errLect);
+  unsubCk=Object.keys(NORMAS).map(k=>db.doc('portales/'+e.clave+'/'+NORMAS[k].doc).onSnapshot(s=>{chk[k]=s.exists?(s.data().items||{}):{};if(mode==='admin'&&sel===id&&tab===k&&!document.activeElement?.matches('select'))refreshDocs(e.clave)},()=>{}));
+}
+
+/* ---------- TRABAJADORES Y PROCEDIMIENTOS ---------- */
+const TIPOS={irl:'IRL (información de riesgos laborales)',epp:'Entrega de EPP',cap:'Capacitación',dif:'Difusión de procedimiento',riohs:'Entrega de RIOHS'};
+const COLS=[['irl','IRL'],['epp','EPP'],['cap','Capac.'],['riohs','RIOHS'],['dif','PTS']];
+const DOT={ok:'Al día',no:'Falta',venc:'Vencido o incompleto',na:'Sin PTS cargados'};
+let trab=[],regs=[],fichaId=null,qt='',unsubT=null,unsubR=null;
+function ctx(admin){return admin?{docs,trab,regs,epp:eppCat,clave:empresas.find(x=>x.id===sel)?.clave,nombre:empresas.find(x=>x.id===sel)?.nombre}:{docs:portal.docs,trab:portal.trab||[],regs:portal.regs||[],epp:portal.epp||[],clave:portal.clave,nombre:portal.info?.nombre}}
+const activos=c=>c.trab.filter(w=>w.activo!==false);
+function estadoTrab(w,c){
+  const mine=c.regs.filter(r=>(r.trabajadores||[]).includes(w.id));
+  const last=t=>mine.filter(r=>r.tipo===t).map(r=>r.fecha||'').sort().pop();
+  const pts=c.docs.filter(d=>docMod(d)==='pts'),difOk=pts.filter(p=>mine.some(r=>r.tipo==='dif'&&r.pts===p.id)).length;
+  const cap=last('cap'),age=cap?(Date.now()-new Date(cap+'T12:00'))/864e5:0;
+  const ei=eppTrab(w,c),eppSt=ei.length?(ei.every(x=>x.st==='ok')?'ok':ei.some(x=>x.st==='no')?'no':'venc'):(last('epp')?'ok':'no');
+  return {irl:last('irl')?'ok':'no',epp:eppSt,riohs:last('riohs')?'ok':'no',cap:cap?(age>730?'venc':'ok'):'no',
+    dif:pts.length?(difOk===pts.length?'ok':difOk?'venc':'no'):'na',difTxt:pts.length?difOk+'/'+pts.length:'',mine};
+}
+const dot=(s,t)=>`<span class="dot ${s}" title="${esc(DOT[s])}"></span>${t?` <small>${esc(t)}</small>`:''}`;
+function trabHTML(admin){
+  const c=ctx(admin);
+  if(fichaId){const w=c.trab.find(x=>x.id===fichaId);if(w)return fichaHTML(w,c,admin);fichaId=null}
+  const act=activos(c);
+  if(!act.length)return `<div class="empty">${folder}<p>${admin?'Aún no hay trabajadores. Agrégalos uno a uno con <b>+ Trabajador</b> o carga la nómina completa con <b>Importar Excel</b>.':'Todavía no hay trabajadores registrados.'}</p></div>`;
+  const est=act.map(w=>({w,e:estadoTrab(w,c)})),q=qt.toLowerCase();
+  const vis=est.filter(x=>!q||(x.w.nombre+' '+(x.w.rut||'')+' '+(x.w.cargo||'')).toLowerCase().includes(q));
+  const tile=(k,n)=>{const ok=est.filter(x=>x.e[k]==='ok').length;return `<div class="tile"><b>${ok}<small>/${act.length}</small></b><span>${n}</span><div class="bar"><i style="width:${ok*100/act.length}%;background:#1f9d63"></i></div></div>`};
+  return `<div class="tiles">${tile('irl','con IRL')}${tile('epp','con entrega de EPP')}${tile('cap','con capacitación vigente')}${tile('riohs','con RIOHS entregado')}${tile('dif','con todos los PTS difundidos')}</div>
+   <div class="row" style="margin:14px 0 6px"><input id="qt" placeholder="Buscar por nombre, RUT o cargo…" value="${esc(qt)}" style="max-width:340px"></div>
+   <div class="scroll"><table class="tt"><thead><tr><th>Trabajador</th><th>Cargo</th>${COLS.map(([,n])=>`<th>${n}</th>`).join('')}</tr></thead>
+   <tbody>${vis.map(({w,e})=>`<tr data-w="${esc(w.id)}"><td><b>${esc(w.nombre)}</b><br><small>${esc(w.rut||'')}</small></td><td>${esc(w.cargo||'')}</td>${COLS.map(([k])=>`<td>${dot(e[k],k==='dif'?e.difTxt:'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+   <p class="note">Verde: al día · Rojo: falta · Amarillo: capacitación con más de 2 años o difusión incompleta. Haz clic en un trabajador para ver su ficha.</p>
+   ${regsHTML(c.regs,c,admin)}`;
+}
+function regsHTML(list,c,admin,titulo){
+  if(!list.length)return '';
+  const pts=id=>c.docs.find(d=>d.id===id)?.titulo;
+  return `<div class="cat"><h3>${esc(titulo||'Registros cargados')} <span>${list.length}</span></h3>${list.map(r=>{const a=r.archivo;return `<div class="doc"><div class="ic">${esc(a?ext(a.nombre||''):'REG')}</div>
+    <div><b>${esc(r.titulo||TIPOS[r.tipo])}</b><small>${esc([TIPOS[r.tipo],r.tipo==='dif'?pts(r.pts):'',fmtF(r.fecha),(r.trabajadores||[]).length+' trabajador'+((r.trabajadores||[]).length===1?'':'es')].filter(Boolean).join(' · '))}</small>${r.obs?`<small>${esc(r.obs)}</small>`:''}<div data-cfr="${esc(r.id)}"></div></div>
+    <div class="row acts">${a?`<button class="sm pri" data-dlr="${esc(r.id)}">Descargar</button>`:''}${admin?`<button class="sm del" data-rmr="${esc(r.id)}">Eliminar</button>`:''}</div></div>`}).join('')}</div>`;
+}
+function fichaHTML(w,c,admin){
+  const e=estadoTrab(w,c),pts=c.docs.filter(d=>docMod(d)==='pts');
+  const sec=(k,n)=>{const rs=e.mine.filter(r=>r.tipo===k);return `<div class="fsec"><h3>${dot(e[k])} ${esc(n)}</h3>${rs.length?rs.map(r=>`<p><b>${fmtF(r.fecha)}</b> · ${esc(r.titulo||TIPOS[k])}${r.archivo?` <button class="sm" data-dlr="${esc(r.id)}">Descargar</button>`:''}</p>`).join(''):'<p class="note">Sin registros.</p>'}</div>`};
+  return `<div class="row" style="justify-content:space-between;margin:14px 0"><button class="sm" id="volver">‹ Volver a la nómina</button>
+    ${admin?`<div class="row"><button class="sm" id="wEdit">Editar datos</button><button class="sm del" id="wBaja">Dar de baja</button></div>`:''}</div>
+   <div id="cfW"></div>
+   <h2 style="font-size:28px">${esc(w.nombre)}</h2><p class="meta">${esc([w.rut,w.cargo,w.ingreso?'ingreso '+fmtF(w.ingreso):''].filter(Boolean).join(' · '))}</p>
+   <div class="fgrid">${sec('irl','IRL')}${sec('epp','Entrega de EPP')}${sec('cap','Capacitación')}${sec('riohs','Entrega de RIOHS')}
+    <div class="fsec"><h3>${dot(e.dif)} Difusión de procedimientos ${e.difTxt?`<small>${e.difTxt}</small>`:''}</h3>${pts.length?pts.map(p=>{const r=e.mine.find(x=>x.tipo==='dif'&&x.pts===p.id);return `<p>${dot(r?'ok':'no')} ${esc(p.titulo)}${r?` · ${fmtF(r.fecha)}`:''}</p>`}).join(''):'<p class="note">No hay procedimientos cargados.</p>'}</div></div>`;
+}
+function ptsHTML(list,admin){
+  const c=ctx(admin),act=activos(c);
+  if(!list.length)return `<div class="empty">${folder}<p>${admin?'Aún no hay procedimientos. Usa <b>+ Cargar procedimiento</b>.':'Todavía no hay procedimientos cargados.'}</p></div>`;
+  return list.map(d=>{const rs=c.regs.filter(r=>r.tipo==='dif'&&r.pts===d.id),ids=new Set(rs.flatMap(r=>r.trabajadores||[])),n=act.filter(w=>ids.has(w.id)).length;
+    return `<div class="ptsb">${fila(d,admin)}
+     <div class="row" style="gap:14px;margin:-4px 0 6px 54px"><div style="flex:1;min-width:180px"><small>Difusión: <b>${n} de ${act.length}</b> trabajadores</small><div class="bar"><i style="width:${act.length?n*100/act.length:0}%;background:#1f9d63"></i></div></div>
+     ${admin?`<button class="sm" data-difp="${esc(d.id)}">+ Registrar difusión</button>`:''}</div>
+     ${rs.length?`<details style="margin:0 0 10px 54px"><summary class="note" style="cursor:pointer">${rs.length} registro${rs.length===1?'':'s'} de difusión</summary>${regsHTML(rs,c,admin,'Difusiones')}</details>`:''}</div>`}).join('');
+}
+function bindTrab(admin){
+  const c=ctx(admin),rer=()=>admin?refreshDocs(c.clave):renderPortal();
+  app.querySelectorAll('[data-w]').forEach(r=>r.onclick=()=>{fichaId=r.dataset.w;rer()});
+  const v=$('#volver');if(v)v.onclick=()=>{fichaId=null;rer()};
+  const q=$('#qt');if(q)q.oninput=()=>{qt=q.value;const p=q.selectionStart;rer();const n=$('#qt');if(n){n.focus();n.setSelectionRange(p,p)}};
+  app.querySelectorAll('[data-dlr]').forEach(b=>b.onclick=()=>descargar(c.regs.find(r=>r.id===b.dataset.dlr),b));
+  if(!admin)return;
+  app.querySelectorAll('[data-difp]').forEach(b=>b.onclick=()=>formReg({tipo:'dif',pts:b.dataset.difp}));
+  app.querySelectorAll('[data-rmr]').forEach(b=>b.onclick=()=>{const r=c.regs.find(x=>x.id===b.dataset.rmr),box=app.querySelector(`[data-cfr="${CSS.escape(r.id)}"]`);
+    box.innerHTML=`<div class="confirm">¿Eliminar este registro? <button class="sm del" data-ok>Sí, eliminar</button> <button class="sm" data-no>Cancelar</button></div>`;
+    box.querySelector('[data-no]').onclick=()=>box.innerHTML='';
+    box.querySelector('[data-ok]').onclick=async()=>{try{await db.doc('portales/'+c.clave+'/regs/'+r.id).delete();if(r.archivo?.id&&assets&&!r.compartido)assets.delete(r.archivo.id).catch(()=>{})}catch(x){box.innerHTML='<p class="msg err">No se pudo eliminar.</p>'}}});
+  const w=fichaId&&c.trab.find(x=>x.id===fichaId);
+  if(w){$('#wEdit').onclick=()=>formTrab(w);
+    $('#wBaja').onclick=()=>{$('#cfW').innerHTML=`<div class="confirm">¿Dar de baja a <b>${esc(w.nombre)}</b>? Sale de la nómina activa y se conservan sus registros. <button class="sm del" id="okW">Sí, dar de baja</button> <button class="sm" id="noW">Cancelar</button></div>`;
+      $('#noW').onclick=()=>$('#cfW').innerHTML='';
+      $('#okW').onclick=async()=>{try{await db.doc('portales/'+c.clave+'/trab/'+w.id).update({activo:false,baja:today()});fichaId=null;refreshDocs(c.clave)}catch(x){aviso('No se pudo dar de baja.',1)}}};}
+}
+function abrirForm(html){const b=$('#formBox');b.hidden=false;b.innerHTML=html;b.scrollIntoView({behavior:'smooth',block:'start'});const x=b.querySelector('[data-close]');if(x)x.onclick=()=>{b.hidden=true;b.innerHTML=''};return b}
+const cerrarForm=()=>{const b=$('#formBox');if(b){b.hidden=true;b.innerHTML=''}};
+function formTrab(w){
+  const c=ctx(true);
+  abrirForm(`<form class="form" id="ft"><h3 class="full">${w?'Editar trabajador':'Nuevo trabajador'}</h3>
+   <label class="full">Nombre completo *<input id="tNom" required value="${esc(w?.nombre)}"></label>
+   <label>RUT<input id="tRut" value="${esc(w?.rut)}" placeholder="12.345.678-9"></label>
+   <label>Cargo<input id="tCar" value="${esc(w?.cargo)}"></label>
+   <label>Fecha de ingreso<input id="tIng" type="date" value="${esc(w?.ingreso)}"></label>
+   <div class="row full"><button class="pri" type="submit">${w?'Guardar cambios':'Agregar trabajador'}</button><button type="button" data-close>Cancelar</button></div></form>`);
+  $('#ft').onsubmit=async ev=>{ev.preventDefault();const d={nombre:$('#tNom').value.trim(),rut:$('#tRut').value.trim(),cargo:$('#tCar').value.trim(),ingreso:$('#tIng').value};if(!d.nombre)return;
+    try{if(w)await db.doc('portales/'+c.clave+'/trab/'+w.id).update(d);else await db.collection('portales/'+c.clave+'/trab').add({...d,activo:true,creado:Date.now()});cerrarForm();aviso(w?'Datos actualizados.':'Trabajador agregado.')}catch(x){aviso('No se pudo guardar el trabajador.',1)}};
+}
+async function leerPlanilla(f){
+  if(/\.csv$/i.test(f.name)||f.type==='text/csv'){const t=await f.text(),sep=(t.split('\n')[0].match(/;/g)||[]).length>(t.split('\n')[0].match(/,/g)||[]).length?';':',';
+    return t.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(sep).map(x=>x.replace(/^"|"$/g,'').trim()))}
+  await libXLSX();
+  const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,dateNF:'yyyy-mm-dd'});
+}
+function aFecha(v){if(!v)return'';v=String(v).trim();let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}return''}
+function formImport(){
+  const c=ctx(true);let filas=[];
+  abrirForm(`<div class="form"><h3 class="full">Importar nómina desde Excel</h3>
+   <p class="note full" style="margin:0">Sube un Excel (.xlsx) o CSV con una fila de títulos. Se reconocen las columnas <b>Nombre</b>, <b>RUT</b>, <b>Cargo</b> y <b>Fecha de ingreso</b>. Los RUT que ya existen no se duplican.</p>
+   <label class="full">Archivo<input id="iFile" type="file" accept=".xlsx,.xls,.csv"></label><div class="full" id="iPrev"></div>
+   <div class="row full"><button class="pri" id="iGo" disabled>Importar</button><button type="button" data-close>Cancelar</button></div></div>`);
+  $('#iFile').onchange=async()=>{const f=$('#iFile').files[0];if(!f)return;$('#iPrev').innerHTML='<p class="msg">Leyendo…</p>';
+    try{const rows=await leerPlanilla(f);const h=(rows[0]||[]).map(x=>String(x||'').toLowerCase());const col=re=>h.findIndex(x=>re.test(x));
+      const iN=col(/nombre/),iR=col(/rut/),iC=col(/cargo/),iF=col(/ingreso|fecha/);
+      if(iN<0){$('#iPrev').innerHTML='<p class="msg err">No encontré una columna llamada "Nombre" en la primera fila.</p>';return}
+      const ruts=new Set(c.trab.map(w=>(w.rut||'').replace(/[.\s]/g,'').toUpperCase()).filter(Boolean));
+      filas=rows.slice(1).map(r=>({nombre:String(r[iN]||'').trim(),rut:iR>=0?String(r[iR]||'').trim():'',cargo:iC>=0?String(r[iC]||'').trim():'',ingreso:iF>=0?aFecha(r[iF]):''})).filter(x=>x.nombre&&!(x.rut&&ruts.has(x.rut.replace(/[.\s]/g,'').toUpperCase())));
+      $('#iPrev').innerHTML=`<p class="msg">${filas.length} trabajador${filas.length===1?'':'es'} para importar${filas.length?': '+esc(filas.slice(0,3).map(x=>x.nombre).join(', '))+(filas.length>3?'…':''):'.'}</p>`;$('#iGo').disabled=!filas.length}
+    catch(x){$('#iPrev').innerHTML='<p class="msg err">No se pudo leer el archivo. Revisa que sea un Excel o CSV.</p>'}};
+  $('#iGo').onclick=async()=>{$('#iGo').disabled=true;let n=0;for(const f of filas){try{await db.collection('portales/'+c.clave+'/trab').add({...f,activo:true,creado:Date.now()});n++;$('#iPrev').innerHTML=`<p class="msg">Importando ${n} de ${filas.length}…</p>`}catch(x){}}
+    cerrarForm();aviso(`Se importaron ${n} trabajadores.`)};
+}
+function formReg(pre={}){
+  const c=ctx(true),act=activos(c),pts=c.docs.filter(d=>docMod(d)==='pts');
+  if(!act.length){aviso('Primero agrega trabajadores en la pestaña Trabajadores.',1);return}
+  abrirForm(`<form class="form" id="fr"><h3 class="full">Nuevo registro con firma de trabajadores</h3>
+   <label>Tipo de registro<select id="rTipo">${Object.entries(TIPOS).map(([k,v])=>`<option value="${k}"${k===pre.tipo?' selected':''}>${v}</option>`).join('')}</select></label>
+   <label id="rPtsL">Procedimiento<select id="rPts">${pts.map(p=>`<option value="${esc(p.id)}"${p.id===pre.pts?' selected':''}>${esc(p.titulo)}</option>`).join('')||'<option value="">No hay procedimientos cargados</option>'}</select></label>
+   <label>Fecha<input id="rFec" type="date" value="${today()}"></label>
+ <div class="full" id="rEppL">${eppCat.length?`<b>EPP entregados</b><div class="wlist eppsel">${eppCat.map(i=>`<label class="wck"><input type="checkbox" value="${esc(i.id)}"> ${esc(i.nombre)}</label>`).join('')}</div>`:'<p class="note" style="margin:0">Tip: agrega tus EPP al catálogo en la pestaña EPP para registrar cuáles se entregaron.</p>'}</div>
+   <label class="full">Descripción<input id="rTit" placeholder="Ej.: Entrega de casco y zapatos de seguridad"></label>
+   <label class="full">Registro firmado (opcional)<input id="rFile" type="file"></label>
+   <div class="full"><div class="row" style="justify-content:space-between"><b>Trabajadores que firmaron</b><div class="row"><input id="rQ" placeholder="Filtrar…" style="max-width:200px"><button type="button" class="sm" id="rAll">Marcar todos</button></div></div>
+    <div class="wlist">${act.map(w=>`<label class="wck" data-n="${esc((w.nombre+' '+(w.rut||'')+' '+(w.cargo||'')).toLowerCase())}"><input type="checkbox" value="${esc(w.id)}"> ${esc(w.nombre)} <small>${esc(w.cargo||'')}</small></label>`).join('')}</div></div>
+   <div class="full"><div id="rMsg"></div><div class="row"><button class="pri" type="submit" id="rGo">Guardar registro</button><button type="button" data-close>Cancelar</button></div></div></form>`);
+  const sync=()=>{$('#rPtsL').hidden=$('#rTipo').value!=='dif';$('#rEppL').hidden=$('#rTipo').value!=='epp'};sync();$('#rTipo').onchange=sync;
+  $('#rQ').oninput=()=>{const q=$('#rQ').value.toLowerCase();document.querySelectorAll('.wck[data-n]').forEach(l=>l.hidden=q&&!l.dataset.n.includes(q))};
+  $('#rAll').onclick=()=>{const cks=[...document.querySelectorAll('.wck[data-n]:not([hidden]) input')],all=cks.every(x=>x.checked);cks.forEach(x=>x.checked=!all);$('#rAll').textContent=all?'Marcar todos':'Desmarcar todos'};
+  $('#fr').onsubmit=async ev=>{ev.preventDefault();const ids=[...document.querySelectorAll('.wck[data-n] input:checked')].map(x=>x.value),tipo=$('#rTipo').value,epps=tipo==='epp'?[...document.querySelectorAll('#fr .eppsel input:checked')].map(x=>x.value):[];
+    if(!ids.length){$('#rMsg').innerHTML='<p class="msg err">Marca al menos un trabajador.</p>';return}
+    if(tipo==='dif'&&!$('#rPts').value){$('#rMsg').innerHTML='<p class="msg err">Primero carga el procedimiento en la pestaña Procedimientos.</p>';return}
+    $('#rGo').disabled=true;$('#rMsg').innerHTML='<p class="msg">Guardando…</p>';
+    try{let archivo=null;const f=$('#rFile').files[0];if(f)archivo=await subirArchivo(f);
+      await db.collection('portales/'+c.clave+'/regs').add({tipo,epps,pts:tipo==='dif'?$('#rPts').value:'',fecha:$('#rFec').value,titulo:$('#rTit').value.trim(),trabajadores:ids,archivo,subido:Date.now()});
+      cerrarForm();aviso('Registro guardado para '+ids.length+' trabajador'+(ids.length===1?'':'es')+'.')}
+    catch(x){$('#rMsg').innerHTML=`<p class="msg err">${esc(x.msg||'No se pudo guardar el registro.')}</p>`;$('#rGo').disabled=false}};
+}
+async function subirArchivo(f){
+  const raw=FB||RAW.includes(f.type);if(f.size>(raw?32e6:23e6))throw{msg:`El archivo pesa ${fmtB(f.size)}; el máximo es ${raw?'32':'23'} MB.`};
+  if(!assets)throw{msg:'Esta vista no permite subir archivos.'};
+  let blob=f,type=f.type;
+  if(!raw){const b64=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=ko;r.readAsDataURL(f)});blob=new Blob([b64],{type:'text/plain'});type='text/plain'}
+  const up=await assets.upload(blob,{type,nombre:f.name});return {id:up.id,nombre:f.name,tipo:f.type||'',tam:f.size,b64:!raw};
+}
+function contenido(admin,e){
+  const c=ctx(admin),mine=c.docs.filter(d=>docMod(d)===tab);
+  if(tab==='trab')return trabHTML(admin);
+  if(tab==='pts')return ptsHTML(mine,admin);
+  if(tab==='epp')return eppHTML(admin,mine);
+  if(NORMAS[tab])return normaHTML(tab,mine,admin?chk[tab]:portal.chk?.[tab],admin?e?.trabajadores:portal.info.trabajadores,admin);
+  return listaDocs(mine,admin);
+}
+const cuenta=admin=>{const c=ctx(admin);return tab==='trab'?activos(c).length:c.docs.filter(d=>docMod(d)===tab).length};
+
+/* ---------- 1.6: VENCIMIENTOS, EPP, RESUMEN E INFORMES ---------- */
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addMeses=(f,m)=>{const d=new Date(f+'T12:00');d.setMonth(d.getMonth()+Number(m||0));return ymd(d)};
+const diasA=f=>Math.round((new Date(f+'T12:00')-new Date(today()+'T12:00'))/864e5);
+const venceSt=f=>!f?null:diasA(f)<0?'no':diasA(f)<=30?'venc':'ok';
+const chipVence=f=>{const s=venceSt(f);if(!s)return'';const d=diasA(f);return `<span class="vchip v-${s}">${s==='no'?'Vencido el '+fmtF(f):s==='venc'?'Vence en '+d+' día'+(d===1?'':'s'):'Vigente hasta '+fmtF(f)}</span>`};
+let eppCat=[],unsubE=null,eppView='cat',resumen=null;
+function eppTrab(w,c){
+  const items=(c.epp||[]).filter(i=>!(i.cargos||[]).length||(i.cargos||[]).includes(w.cargo||''));
+  return items.map(i=>{const fs=c.regs.filter(r=>r.tipo==='epp'&&(r.trabajadores||[]).includes(w.id)&&(r.epps||[]).includes(i.id)).map(r=>r.fecha||'').sort();
+    const last=fs.pop()||'',ren=last&&Number(i.vida)>0?addMeses(last,i.vida):'',st=!last?'no':ren?venceSt(ren):'ok';return {i,last,ren,st}});
+}
+function statsNorma(k,state,n){
+  const NO=NORMAS[k],known=NO.size&&n!=null&&n!==''&&!isNaN(n),N=Number(n);
+  const aplica=NO.reqs.filter(r=>!known||r.ap(N)),st=r=>state?.[r.id]?.estado||'pend',ev=aplica.filter(r=>st(r)!=='na');
+  const c=ev.filter(r=>st(r)==='ok').length,nc=ev.filter(r=>st(r)==='no').length;
+  return {aplica,st,ev,c,nc,p:ev.length-c-nc,pct:ev.length?Math.round(c*100/ev.length):0};
+}
+function alertas(c){
+  const out=[];
+  c.docs.filter(d=>venceSt(d.vence)&&venceSt(d.vence)!=='ok').forEach(d=>out.push({st:venceSt(d.vence),txt:`${d.titulo}: ${venceSt(d.vence)==='no'?'vencido el':'vence el'} ${fmtF(d.vence)}`}));
+  activos(c).forEach(w=>{const e=estadoTrab(w,c);if(e.cap==='venc')out.push({st:'no',txt:`${w.nombre}: capacitación con más de 2 años`});
+    eppTrab(w,c).forEach(x=>{if(x.ren&&x.st!=='ok')out.push({st:x.st,txt:`${w.nombre}: ${x.i.nombre} ${x.st==='no'?'vencido el':'se renueva el'} ${fmtF(x.ren)}`})})});
+  return out.sort((a,b)=>(a.st==='no'?0:1)-(b.st==='no'?0:1));
+}
+function alertasHTML(c){
+  const a=alertas(c);if(!a.length)return '';
+  return `<details class="alertas" ${a.some(x=>x.st==='no')?'open':''}><summary><b>${a.length} alerta${a.length===1?'':'s'} de vencimiento</b> · ${a.filter(x=>x.st==='no').length} vencida${a.filter(x=>x.st==='no').length===1?'':'s'}, ${a.filter(x=>x.st==='venc').length} por vencer en 30 días</summary>
+   <ul>${a.slice(0,40).map(x=>`<li><span class="dot ${x.st}"></span> ${esc(x.txt)}</li>`).join('')}</ul>${a.length>40?`<p class="note">y ${a.length-40} más…</p>`:''}</details>`;
+}
+/* ---- EPP ---- */
+function cargosDe(c){return [...new Set(activos(c).map(w=>w.cargo).filter(Boolean))].sort()}
+function eppHTML(admin,mine){
+  const c=ctx(admin),cat=c.epp||[];
+  const vbtn=(k,n)=>`<button class="${eppView===k?'on':''}" data-ev="${k}">${n}</button>`;
+  let body='';
+  if(eppView==='cat')body=cat.length?`<div class="eppgrid">${cat.map(i=>`<div class="eppc">${i.imgData?`<img src="${esc(i.imgData)}" alt="">`:i.img&&!FB?`<img src="${LOCAL?'':'/_blob/'+esc(i.img)}" data-limg="${esc(i.img)}" alt="">`:'<div class="noimg">Sin imagen</div>'}
+      <div><b>${esc(i.nombre)}</b><small>${esc(i.cert||'Sin certificación registrada')}</small><small>${(i.cargos||[]).length?'Cargos: '+esc(i.cargos.join(', ')):'Todos los cargos'}${Number(i.vida)>0?' · renovar cada '+esc(i.vida)+' meses':''}</small>
+      ${admin?`<div class="row" style="margin-top:6px"><button class="sm" data-ee="${esc(i.id)}">Editar</button><button class="sm del" data-ed="${esc(i.id)}">Eliminar</button></div><div data-cfe="${esc(i.id)}"></div>`:''}</div></div>`).join('')}</div>`
+     :`<div class="empty">${folder}<p>${admin?'Aún no hay EPP en el catálogo. Agrega cada elemento con <b>+ EPP</b>: nombre, certificación, cargos que lo usan e imagen.':'Todavía no hay EPP registrados.'}</p></div>`;
+  else if(eppView==='trab'){const act=activos(c);
+    body=!act.length?'<p class="note" style="margin-top:16px">Primero agrega trabajadores en la pestaña Trabajadores.</p>':!cat.length?'<p class="note" style="margin-top:16px">Primero agrega los EPP al catálogo.</p>':
+    `<div class="scroll"><table class="tt nohov"><thead><tr><th>Trabajador</th><th>Cargo</th><th>EPP</th><th>Última entrega</th><th>Renovar el</th><th>Estado</th></tr></thead><tbody>${act.map(w=>{const it=eppTrab(w,c);
+      return it.length?it.map((x,j)=>`<tr>${j?'<td></td><td></td>':`<td rowspan="1"><b>${esc(w.nombre)}</b></td><td>${esc(w.cargo||'')}</td>`}<td>${esc(x.i.nombre)}</td><td>${x.last?fmtF(x.last):'—'}</td><td>${x.ren?fmtF(x.ren):'—'}</td><td>${dot(x.st)} ${x.st==='ok'?'Al día':x.st==='venc'?'Por renovar':x.last?'Vencido':'Sin entrega'}</td></tr>`).join('')
+       :`<tr><td><b>${esc(w.nombre)}</b></td><td>${esc(w.cargo||'')}</td><td colspan="4" class="note">Ningún EPP del catálogo asignado a su cargo</td></tr>`}).join('')}</tbody></table></div>`}
+  else if(eppView==='cargo'){const cs=[...new Set([...cargosDe(c),...cat.flatMap(i=>i.cargos||[])])].sort();
+    body=!cat.length?'<p class="note" style="margin-top:16px">Primero agrega los EPP al catálogo.</p>':
+    `<div class="scroll"><table class="tt nohov mtx"><thead><tr><th>Cargo</th>${cat.map(i=>`<th title="${esc(i.cert||'')}">${esc(i.nombre)}</th>`).join('')}</tr></thead><tbody>${(cs.length?cs:['Todos los cargos']).map(cg=>`<tr><td><b>${esc(cg)}</b></td>${cat.map(i=>`<td>${!(i.cargos||[]).length||(i.cargos||[]).includes(cg)?'<span class="ck">✓</span>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+     <p class="note">Certificaciones: ${cat.map(i=>`<b>${esc(i.nombre)}</b> ${esc(i.cert||'sin dato')}`).join(' · ')}</p>`}
+  else body=listaDocs(mine,admin);
+  return `<div class="row" style="justify-content:space-between;margin-top:14px"><div class="seg">${vbtn('cat','Catálogo')}${vbtn('trab','Por trabajador')}${vbtn('cargo','Matriz por cargo')}${vbtn('docs','Documentos')}</div>
+   <div class="row"><button class="sm" id="xEpp">Exportar Excel</button><button class="sm" id="pEpp">Matriz en PDF</button></div></div>${body}`;
+}
+function bindEpp(admin){
+  const c=ctx(admin),rer=()=>admin?refreshDocs(c.clave):renderPortal();
+  app.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>{eppView=b.dataset.ev;rer()});
+  if(LOCAL)app.querySelectorAll('[data-limg]').forEach(async im=>{try{im.src=URL.createObjectURL(await getBlob(im.dataset.limg))}catch(e){}});
+  const x=$('#xEpp');if(x)x.onclick=()=>exportEpp(c,x);
+  const pp=$('#pEpp');if(pp)pp.onclick=()=>pdfEpp(c,pp);
+  if(!admin)return;
+  app.querySelectorAll('[data-ee]').forEach(b=>b.onclick=()=>formEpp(c.epp.find(i=>i.id===b.dataset.ee)));
+  app.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{const i=c.epp.find(x=>x.id===b.dataset.ed),box=app.querySelector(`[data-cfe="${CSS.escape(i.id)}"]`);
+    box.innerHTML=`<div class="confirm">¿Eliminar ${esc(i.nombre)} del catálogo? <button class="sm del" data-ok>Sí</button> <button class="sm" data-no>No</button></div>`;
+    box.querySelector('[data-no]').onclick=()=>box.innerHTML='';
+    box.querySelector('[data-ok]').onclick=async()=>{try{await db.doc('portales/'+c.clave+'/epp/'+i.id).delete();if(i.img&&assets)assets.delete(i.img).catch(()=>{})}catch(e){aviso('No se pudo eliminar.',1)}}});
+}
+function formEpp(i){
+  const c=ctx(true),cs=[...new Set([...cargosDe(c),...(i?.cargos||[])])].sort();
+  abrirForm(`<form class="form" id="fe2"><h3 class="full">${i?'Editar EPP':'Nuevo EPP del catálogo'}</h3>
+   <label class="full">Nombre del EPP *<input id="pNom" required value="${esc(i?.nombre)}" placeholder="Ej.: Casco de seguridad clase B"></label>
+   <label class="full">Certificación<input id="pCer" value="${esc(i?.cert)}" placeholder="Ej.: Certificado ISP, NCh 461"></label>
+   <label>Renovar cada (meses)<input id="pVid" type="number" min="0" value="${esc(i?.vida)}" placeholder="Ej.: 12"></label>
+   <label>Imagen${i?.img||i?.imgData?' (deja vacío para mantener la actual)':''}<input id="pImg" type="file" accept="image/png,image/jpeg,image/webp"></label>
+   <div class="full"><b>Cargos que lo usan</b> <small class="note">Si no marcas ninguno, aplica a todos.</small>
+    <div class="wlist">${cs.map(g=>`<label class="wck"><input type="checkbox" value="${esc(g)}"${(i?.cargos||[]).includes(g)?' checked':''}> ${esc(g)}</label>`).join('')||'<p class="note">Aún no hay cargos: agrega trabajadores con su cargo o escríbelos abajo.</p>'}</div>
+    <input id="pOtros" style="margin-top:8px" placeholder="Otros cargos, separados por coma"></div>
+   <div class="full"><div id="pMsg"></div><div class="row"><button class="pri" type="submit" id="pGo">${i?'Guardar cambios':'Agregar al catálogo'}</button><button type="button" data-close>Cancelar</button></div></div></form>`);
+  $('#fe2').onsubmit=async ev=>{ev.preventDefault();
+    const cargos=[...document.querySelectorAll('#fe2 .wck input:checked')].map(x=>x.value).concat($('#pOtros').value.split(',').map(x=>x.trim()).filter(Boolean));
+    const d={nombre:$('#pNom').value.trim(),cert:$('#pCer').value.trim(),vida:$('#pVid').value===''?'':Number($('#pVid').value),cargos:[...new Set(cargos)]},f=$('#pImg').files[0];
+    if(!d.nombre)return;$('#pGo').disabled=true;
+    try{if(f){if(f.size>15e6)throw{msg:'La imagen pesa más de 15 MB.'};d.imgData=(await aJPG(f)).url;if(i?.img&&assets){assets.delete(i.img).catch(()=>{});d.img=''}}
+      if(i)await db.doc('portales/'+c.clave+'/epp/'+i.id).update(d);else await db.collection('portales/'+c.clave+'/epp').add({...d,creado:Date.now()});
+      cerrarForm();aviso(i?'EPP actualizado.':'EPP agregado al catálogo.')}
+    catch(x){$('#pMsg').innerHTML=`<p class="msg err">${esc(x.msg||'No se pudo guardar.')}</p>`;$('#pGo').disabled=false}};
+}
+const cargarScript=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko({msg:'No se pudo cargar una herramienta necesaria. Revisa tu conexión a internet.'});document.head.append(s)});
+async function libXLSX(){if(!window.XLSX)await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')}
+async function libPDF(){if(!window.jspdf)await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');if(!window.jspdf.jsPDF.API.autoTable)await cargarScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js')}
+const nombreEmp=c=>c.nombre||'Empresa';
+const limpio=t=>String(t).replace(/[^\p{L}\p{N} ._-]/gu,'').trim();
+async function guardar(nombre,blob,b){if(!dl)throw{msg:'Las descargas no están disponibles aquí.'};await dl.save({filename:nombre,data:blob})}
+async function exportEpp(c,b){
+  const t=b.textContent;b.disabled=true;b.textContent='Preparando…';
+  try{await libXLSX();const cat=c.epp||[],wb=XLSX.utils.book_new(),cs=[...new Set([...cargosDe(c),...cat.flatMap(i=>i.cargos||[])])].sort();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Matriz de EPP por cargo · '+nombreEmp(c)],[],['Cargo','EPP','Certificación','Renovar cada (meses)'],...(cs.length?cs:['Todos los cargos']).flatMap(g=>cat.filter(i=>!(i.cargos||[]).length||(i.cargos||[]).includes(g)).map(i=>[g,i.nombre,i.cert||'',i.vida||'']))]),'Matriz por cargo');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['EPP por trabajador · '+nombreEmp(c)],[],['Trabajador','RUT','Cargo','EPP','Certificación','Última entrega','Renovar el','Estado'],...activos(c).flatMap(w=>eppTrab(w,c).map(x=>[w.nombre,w.rut||'',w.cargo||'',x.i.nombre,x.i.cert||'',x.last?fmtF(x.last):'',x.ren?fmtF(x.ren):'',x.st==='ok'?'Al día':x.st==='venc'?'Por renovar':x.last?'Vencido':'Sin entrega']))]),'Por trabajador');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['EPP','Certificación','Cargos','Renovar cada (meses)'],...cat.map(i=>[i.nombre,i.cert||'',(i.cargos||[]).join(', ')||'Todos',i.vida||''])]),'Catálogo');
+    await guardar(limpio('Matriz EPP '+nombreEmp(c))+'.xlsx',new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));b.textContent='Listo'}
+  catch(x){b.textContent=t;if(x.code!=='declined')aviso(x.msg||'No se pudo exportar.',1)}
+  setTimeout(()=>{b.textContent=t;b.disabled=false},2000);
+}
+async function aJPG(blob){const bm=await createImageBitmap(blob),k=Math.min(1,400/Math.max(bm.width,bm.height)),cv=document.createElement('canvas');cv.width=Math.round(bm.width*k);cv.height=Math.round(bm.height*k);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(bm,0,0,cv.width,cv.height);return {url:cv.toDataURL('image/jpeg',.85),w:cv.width,h:cv.height}}
+async function logoPDF(){try{const im=document.querySelector('header img.logo');const r=await fetch(im.src);return await aJPG(await r.blob())}catch(e){return null}}
+function encabezado(doc,lg,titulo,c){
+  doc.setFillColor(11,74,58);doc.rect(0,0,210,30,'F');if(lg)doc.addImage(lg.url,'JPEG',12,5,20,20);
+  doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(titulo,38,14);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(nombreEmp(c)+' · emitido el '+fmtF(today()),38,21);doc.setTextColor(20,32,28);
+}
+async function pdfEpp(c,b){
+  const t=b.textContent;b.disabled=true;b.textContent='Preparando…';
+  try{await libPDF();const doc=new jspdf.jsPDF({unit:'mm',format:'a4'}),lg=await logoPDF(),cat=c.epp||[];
+    encabezado(doc,lg,'Matriz de elementos de protección personal',c);
+    const imgs={};for(const i of cat){try{if(i.imgData){const bm=await createImageBitmap(await (await fetch(i.imgData)).blob());imgs[i.id]={url:i.imgData,w:bm.width,h:bm.height}}else if(i.img&&!FB)imgs[i.id]=await aJPG(await getBlob(i.img))}catch(e){}}
+    doc.autoTable({startY:38,head:[['Imagen','EPP','Certificación','Cargos que lo usan','Renovación']],body:cat.map(i=>['',i.nombre,i.cert||'—',(i.cargos||[]).join(', ')||'Todos los cargos',Number(i.vida)>0?'Cada '+i.vida+' meses':'—']),
+      styles:{fontSize:9,cellPadding:2,valign:'middle',minCellHeight:24},columnStyles:{0:{cellWidth:26}},headStyles:{fillColor:[11,74,58],minCellHeight:8},
+      didDrawCell:d=>{if(d.section==='body'&&d.column.index===0){const im=imgs[cat[d.row.index].id];if(im){const s=Math.min(22/im.w,22/im.h);doc.addImage(im.url,'JPEG',d.cell.x+2,d.cell.y+1,im.w*s,im.h*s)}}}});
+    const act=activos(c);if(act.length&&cat.length){doc.addPage();encabezado(doc,lg,'Entrega de EPP por trabajador',c);
+      doc.autoTable({startY:38,head:[['Trabajador','Cargo','EPP','Última entrega','Renovar el','Estado']],body:act.flatMap(w=>eppTrab(w,c).map(x=>[w.nombre,w.cargo||'',x.i.nombre,x.last?fmtF(x.last):'—',x.ren?fmtF(x.ren):'—',x.st==='ok'?'Al día':x.st==='venc'?'Por renovar':x.last?'Vencido':'Sin entrega'])),styles:{fontSize:9},headStyles:{fillColor:[11,74,58]}})}
+    await guardar(limpio('Matriz EPP '+nombreEmp(c))+'.pdf',doc.output('blob'));b.textContent='Listo'}
+  catch(x){b.textContent=t;if(x.code!=='declined')aviso(x.msg||'No se pudo generar el PDF.',1)}
+  setTimeout(()=>{b.textContent=t;b.disabled=false},2000);
+}
+async function pdfInforme(c,emp,chkE,b){
+  const t=b.textContent;b.disabled=true;b.textContent='Preparando…';
+  try{await libPDF();const doc=new jspdf.jsPDF({unit:'mm',format:'a4'}),lg=await logoPDF();
+    encabezado(doc,lg,'Informe de cumplimiento',c);let y=40;
+    doc.setFontSize(10);doc.text([emp.rut?'RUT: '+emp.rut:'',emp.rubro?'Rubro: '+emp.rubro:'',emp.trabajadores!==''&&emp.trabajadores!=null?'Trabajadores: '+emp.trabajadores:''].filter(Boolean).join('   ·   ')||' ',14,y);y+=6;
+    doc.autoTable({startY:y,head:[['Norma','Cumplimiento','Cumple','No cumple','Pendientes']],body:Object.keys(NORMAS).map(k=>{const s=statsNorma(k,chkE[k],emp.trabajadores);return [NORMAS[k].n,s.pct+'%',s.c,s.nc,s.p]}),headStyles:{fillColor:[11,74,58]},styles:{fontSize:10}});
+    const act=activos(c);if(act.length){const est=act.map(w=>estadoTrab(w,c)),n=k=>est.filter(e=>e[k]==='ok').length+' de '+act.length;
+      doc.autoTable({startY:doc.lastAutoTable.finalY+8,head:[['Por trabajador','Al día']],body:[['IRL entregada',n('irl')],['Entrega de EPP',n('epp')],['Capacitación vigente',n('cap')],['RIOHS entregado',n('riohs')],['Procedimientos difundidos',n('dif')]],headStyles:{fillColor:[11,74,58]},styles:{fontSize:10}})}
+    const al=alertas(c);if(al.length)doc.autoTable({startY:doc.lastAutoTable.finalY+8,head:[['Alertas de vencimiento']],body:al.map(a=>[(a.st==='no'?'VENCIDO · ':'Por vencer · ')+a.txt]),headStyles:{fillColor:[192,52,31]},styles:{fontSize:9}});
+    const E={ok:'Cumple',no:'No cumple',pend:'Pendiente',na:'No aplica'};
+    for(const k of Object.keys(NORMAS)){const s=statsNorma(k,chkE[k],emp.trabajadores);doc.addPage();encabezado(doc,lg,'Detalle '+NORMAS[k].n+' · '+s.pct+'% de cumplimiento',c);
+      doc.autoTable({startY:38,head:[['Artículo','Requisito','Estado','Respaldos']],body:s.aplica.map(r=>[r.art,r.t,E[s.st(r)],c.docs.filter(d=>docMod(d)===k&&reqOf(d)===r.id).length||'—']),headStyles:{fillColor:[11,74,58]},styles:{fontSize:9},columnStyles:{0:{cellWidth:28},2:{cellWidth:24},3:{cellWidth:20}},
+        didParseCell:d=>{if(d.section==='body'&&d.column.index===2){d.cell.styles.textColor=d.cell.raw==='Cumple'?[15,122,71]:d.cell.raw==='No cumple'?[192,52,31]:[90,107,101];d.cell.styles.fontStyle='bold'}}})}
+    const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(120);doc.text('Cero Riesgo · Asesorías y Coaching en prevención de riesgos · página '+i+' de '+pages,14,290)}
+    await guardar(limpio('Informe cumplimiento '+emp.nombre+' '+fmtF(today()))+'.pdf',doc.output('blob'));b.textContent='Listo'}
+  catch(x){b.textContent=t;if(x.code!=='declined')aviso(x.msg||'No se pudo generar el informe.',1)}
+  setTimeout(()=>{b.textContent=t;b.disabled=false},2000);
+}
+/* ---- Panel de inicio ---- */
+async function cargarResumen(){
+  resumen={cargando:true,filas:[]};pintarResumen();
+  const filas=await Promise.all(empresas.map(async e=>{try{
+    const base='portales/'+e.clave;const g=p=>db.collection(base+'/'+p).get().then(s=>s.docs.map(d=>({id:d.id,...d.data()})));
+    const [dd,tt,rr,ee,...ck]=await Promise.all([g('docs'),g('trab'),g('regs'),g('epp'),...Object.keys(NORMAS).map(k=>db.doc(base+'/'+NORMAS[k].doc).get())]);
+    const chkE={};Object.keys(NORMAS).forEach((k,i)=>chkE[k]=ck[i].exists?(ck[i].data().items||{}):{});
+    const c={docs:dd,trab:tt,regs:rr,epp:ee,clave:e.clave,nombre:e.nombre};const al=alertas(c);
+    return {e,st:Object.fromEntries(Object.keys(NORMAS).map(k=>[k,statsNorma(k,chkE[k],e.trabajadores).pct])),venc:al.filter(a=>a.st==='no').length,porv:al.filter(a=>a.st==='venc').length,nt:activos(c).length}}
+    catch(x){return {e,err:true}}}));
+  resumen={filas,hora:new Date()};pintarResumen();
+}
+const pctCls=p=>p>=80?'ok':p>=50?'venc':'no';
+function resumenHTML(){
+  if(!empresas.length)return `<div class="panel empty">${folder}<h2 style="color:var(--ink)">Crea tu primera empresa</h2><p>Cada empresa recibe una clave de acceso propia y solo ve los documentos que le cargas.</p></div>`;
+  const r=resumen;
+  return `<section class="panel"><div class="ph"><h2>Resumen de empresas</h2><button class="sm" id="rRef">Actualizar</button></div><div style="padding:0 18px 18px" id="rBox">
+   ${!r||r.cargando?'<p class="note" style="margin-top:14px">Calculando el cumplimiento de cada empresa…</p>':`<div class="scroll"><table class="tt"><thead><tr><th>Empresa</th><th>Trab.</th>${Object.values(NORMAS).map(n=>`<th>${esc(n.n)}</th>`).join('')}<th>Alertas</th></tr></thead><tbody>
+    ${r.filas.map(f=>`<tr data-e2="${esc(f.e.id)}"><td><b>${esc(f.e.nombre)}</b><br><small>${esc(f.e.rut||f.e.rubro||'')}</small></td>${f.err?'<td colspan="5" class="note">No se pudo leer</td>':`<td>${f.nt}</td>${Object.keys(NORMAS).map(k=>`<td><span class="pct p-${pctCls(f.st[k])}">${f.st[k]}%</span></td>`).join('')}<td>${f.venc?`<span class="vchip v-no">${f.venc} vencida${f.venc===1?'':'s'}</span> `:''}${f.porv?`<span class="vchip v-venc">${f.porv} por vencer</span>`:''}${!f.venc&&!f.porv?'<span class="note">Sin alertas</span>':''}</td>`}</tr>`).join('')}</tbody></table></div>
+    <p class="note">Verde: 80% o más · Amarillo: 50% a 79% · Rojo: menos de 50%. Haz clic en una empresa para abrirla. Calculado a las ${r.hora.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})}.</p>`}</div></section>`;
+}
+function pintarResumen(){const s=$('#rSec');if(!s)return;s.innerHTML=resumenHTML();bindResumen()}
+function bindResumen(){const b=$('#rRef');if(b)b.onclick=()=>cargarResumen();app.querySelectorAll('[data-e2]').forEach(r=>r.onclick=()=>elegir(r.dataset.e2))}
+
+/* ---------- LISTA COMÚN ---------- */
+function listaDocs(list,admin){
+  if(!list.length)return `<div class="empty">${folder}<p>${admin?'Aún no hay documentos en esta sección. Usa <b>+ Cargar documento</b>.':'Todavía no hay documentos en esta sección.'}</p></div>`;
+  const cs=[...new Set(list.map(d=>d.categoria))];const usadas=[...CATS.filter(c=>cs.includes(c)),...cs.filter(c=>!CATS.includes(c))];
+  const q=busca.toLowerCase();
+  const vis=list.filter(d=>(filtro==='Todos'||d.categoria===filtro)&&(!q||(d.titulo+' '+(d.archivo?.nombre||'')).toLowerCase().includes(q)));
+  return `<div class="row" style="margin-top:12px"><input id="q" placeholder="Buscar documento…" value="${esc(busca)}" style="max-width:340px"></div>
+   <div class="chips"${usadas.length<2?' hidden':''}>${['Todos',...usadas].map(c=>`<button data-c="${esc(c)}" class="${c===filtro?'on':''}">${esc(c)}</button>`).join('')}</div>
+   ${usadas.filter(c=>vis.some(d=>d.categoria===c)).map(c=>{const g=vis.filter(d=>d.categoria===c);return `<div class="cat"><h3>${esc(c)} <span>${g.length}</span></h3>${g.map(d=>fila(d,admin)).join('')}</div>`}).join('')||'<p class="note" style="margin-top:20px">Ningún documento coincide con la búsqueda.</p>'}`;
+}
+function fila(d,admin){
+  const a=d.archivo||{},ver=!a.b64&&a.id;
+  return `<div class="doc"><div class="ic">${esc(ext(a.nombre||''))}</div>
+   <div><b>${esc(d.titulo)}</b><small>${esc([fmtF(d.fecha),d.version,a.nombre,a.tam?fmtB(a.tam):'',d.subido?'cargado el '+new Date(d.subido).toLocaleDateString('es-CL'):''].filter(Boolean).join(' · '))}</small>${d.obs?`<small>${esc(d.obs)}</small>`:''}${chipVence(d.vence)}<div data-cf="${esc(d.id)}"></div></div>
+   <div class="row acts">${ver?(LOCAL||FB?`<button class="sm" data-ver="${esc(a.id)}">Ver</button>`:`<a class="btn sm" href="/_blob/${esc(a.id)}" target="_blank" rel="noopener">Ver</a>`):''}<button class="sm pri" data-dl="${esc(d.id)}">Descargar</button>${admin?`<button class="sm del" data-rm="${esc(d.id)}">Eliminar</button>`:''}</div></div>`;
+}
+function bindDocs(clave,admin){
+  const list=admin?docs:portal.docs,rer=()=>admin?refreshDocs(clave):renderPortal();
+  bindMods(admin);
+  const q=$('#q');if(q)q.oninput=()=>{busca=q.value;const p=q.selectionStart;rer();const n=$('#q');if(n){n.focus();n.setSelectionRange(p,p)}};
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{filtro=b.dataset.c;rer()});
+  app.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>verLocal(b.dataset.ver));
+  app.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>descargar(list.find(d=>d.id===b.dataset.dl),b));
+  app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const d=list.find(x=>x.id===b.dataset.rm),box=app.querySelector(`[data-cf="${CSS.escape(d.id)}"]`);
+    box.innerHTML=`<div class="confirm">¿Eliminar este documento? <button class="sm del" data-ok>Sí, eliminar</button> <button class="sm" data-no>Cancelar</button></div>`;
+    box.querySelector('[data-no]').onclick=()=>box.innerHTML='';
+    box.querySelector('[data-ok]').onclick=async()=>{try{await borrarDoc(clave,d)}catch(x){box.innerHTML='<p class="msg err">No se pudo eliminar.</p>'}}});
+}
+async function descargar(d,b){
+  const a=d.archivo,t=b.textContent;b.textContent='Preparando…';b.disabled=true;
+  if(FB){try{const u=await urlFB(a.id),x=document.createElement('a');x.href=u;document.body.append(x);x.click();x.remove();b.textContent='Listo'}catch(e){b.textContent='No se pudo';aviso('No se pudo descargar el archivo.',1)}setTimeout(()=>{b.textContent=t;b.disabled=false},2500);return}
+  try{
+    const blob=await getBlob(a.id);
+    let data;
+    if(a.b64){const s=atob((await blob.text()).trim()),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);data=new Blob([u],{type:a.tipo||'application/octet-stream'})}
+    else data=blob;
+    if(!dl)throw{code:'descargas no disponibles aquí'};
+    await dl.save({filename:a.nombre||'documento',data});b.textContent='Listo';
+  }catch(x){b.textContent=x.code==='declined'?t:'No se pudo';if(x.code&&x.code!=='declined')aviso('No se pudo descargar: '+x.code+'.',1)}
+  setTimeout(()=>{b.textContent=t;b.disabled=false},2500);
+}
+
+/* ---------- PORTAL EMPRESA ---------- */
+let unsubP=null,pSubs=[];
+const errLect=()=>aviso('Se perdió la conexión con una parte de los datos. Recarga la página para ver la información al día.',1);
+function renderPortal(){
+  if(!portal.info){
+    app.innerHTML=`<section class="panel login">${folder}<h2>Acceso empresas</h2><p class="note">Ingresa la clave que te entregó tu prevencionista de riesgos para ver tus documentos.</p>
+     <form id="fl" class="row" style="margin-top:14px"><input id="lk" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" style="font-family:ui-monospace,monospace;text-transform:uppercase"><button class="pri" type="submit">Entrar</button></form><div id="lm"></div></section>`;
+    $('#fl').onsubmit=ev=>{ev.preventDefault();entrar($('#lk').value)};return;
+  }
+  app.innerHTML=`<div class="head"><div><p class="note" style="margin:0">Carpeta de prevención de riesgos</p><h2>${esc(portal.info.nombre)}</h2><p class="meta">${esc([portal.info.rut,portal.info.rubro].filter(Boolean).join(' · '))}</p></div>
+   <div class="row"><button class="sm pri" id="infP">Informe PDF</button>${FB&&!isAdmin?'':`<button class="sm" id="salir">${isAdmin?'Cambiar empresa':'Salir'}</button>`}</div></div>
+   ${alertasHTML(ctx(false))}
+   ${modsHTML(portal.docs,activos(ctx(false)).length)}<div class="panel" style="border-top:0;border-radius:0 0 12px 12px;padding:0 18px 18px">${contenido(false)}</div>`;
+  if($('#salir'))$('#salir').onclick=()=>{if(unsubP)unsubP();pSubs.forEach(f=>f());pSubs=[];portal={clave:null,info:null,docs:[]};if(!isAdmin)ls.set('cr360_clave',null);renderPortal()};
+  bindDocs(portal.clave,false);bindTrab(false);bindEpp(false);
+  $('#infP').onclick=()=>pdfInforme(ctx(false),portal.info,portal.chk||{},$('#infP'));
+}
+async function entrar(c,quiet){
+  const clave=String(c||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(!/^[A-Z0-9-]{8,40}$/.test(clave)){if(!quiet)$('#lm').innerHTML='<p class="msg err">Revisa la clave.</p>';return}
+  try{
+    const s=await db.doc('portales/'+clave+'/info/empresa').get();
+    if(!s.exists){if(!quiet)$('#lm').innerHTML='<p class="msg err">Clave no encontrada. Revísala o pídela a tu prevencionista.</p>';else ls.set('cr360_clave',null);return}
+    portal={clave,info:s.data(),docs:[],trab:[],regs:[],epp:[]};eppView='cat';filtro='Todos';busca='';tab='docs';fichaId=null;qt='';if(!isAdmin)ls.set('cr360_clave',clave);
+    if(unsubP)unsubP();pSubs.forEach(f=>f());portal.chk={};
+    pSubs=[];pSubs[0]=db.collection('portales/'+clave+'/trab').orderBy('nombre').onSnapshot(q=>{portal.trab=q.docs.map(d=>({id:d.id,...d.data()}));if(mode==='portal')renderPortal()},errLect);
+    pSubs.push(db.collection('portales/'+clave+'/epp').orderBy('nombre').onSnapshot(q=>{portal.epp=q.docs.map(d=>({id:d.id,...d.data()}));if(mode==='portal')renderPortal()},errLect));
+    pSubs[1]=db.collection('portales/'+clave+'/regs').orderBy('fecha','desc').onSnapshot(q=>{portal.regs=q.docs.map(d=>({id:d.id,...d.data()}));if(mode==='portal')renderPortal()},errLect);
+    Object.keys(NORMAS).forEach(k=>pSubs.push(db.doc('portales/'+clave+'/'+NORMAS[k].doc).onSnapshot(s=>{portal.chk[k]=s.exists?(s.data().items||{}):{};if(mode==='portal'&&tab===k)renderPortal()},errLect)));
+    unsubP=db.collection('portales/'+clave+'/docs').orderBy('subido','desc').onSnapshot(q=>{portal.docs=q.docs.map(d=>({id:d.id,...d.data()}));if(mode==='portal')renderPortal()},()=>aviso('No se pudieron leer los documentos.',1));
+    renderPortal();
+  }catch(x){if(!quiet)$('#lm').innerHTML='<p class="msg err">No se pudo conectar. Intenta en un momento.</p>'}
+}
+
+
+/* ---------- MODO LOCAL (archivo abierto en el computador) ---------- */
+let LOCAL=false;
+const IDB=()=>new Promise((ok,ko)=>{const r=indexedDB.open('cr360_archivos',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const idb=async(m,fn)=>{const d=await IDB();return new Promise((ok,ko)=>{const t=d.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)})};
+function localDB(){
+  const K='cr360_local_db';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  const L=[],save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}L.forEach(run)};
+  const snap=(p)=>({id:p.split('/').pop(),exists:p in S,data:()=>S[p]&&JSON.parse(JSON.stringify(S[p])),metadata:{fromCache:false,hasPendingWrites:false}});
+  const run=l=>{if(l.doc)return l.next(snap(l.doc));const pre=l.col+'/';let ks=Object.keys(S).filter(k=>k.startsWith(pre)&&!k.slice(pre.length).includes('/'));
+    if(l.f)ks.sort((a,b)=>{const x=S[a][l.f],y=S[b][l.f];return (x>y?1:x<y?-1:0)*(l.dir==='desc'?-1:1)});
+    const docs=ks.map(snap);l.next({docs,size:docs.length,empty:!docs.length,metadata:{fromCache:false}})};
+  const doc=p=>({id:p.split('/').pop(),path:p,get:async()=>snap(p),set:async d=>{S[p]=JSON.parse(JSON.stringify(d));save()},update:async d=>{if(!(p in S))throw{code:'invalid_argument'};S[p]={...S[p],...JSON.parse(JSON.stringify(d))};save()},delete:async()=>{delete S[p];save()},onSnapshot:next=>{const l={doc:p,next};L.push(l);setTimeout(()=>run(l));return()=>{const i=L.indexOf(l);if(i>=0)L.splice(i,1)}}});
+  const q=(col,f,dir)=>({orderBy:(f2,d2)=>q(col,f2,d2),get:()=>new Promise(ok=>run({col,f,dir,next:ok})),onSnapshot:next=>{const l={col,f,dir,next};L.push(l);setTimeout(()=>run(l));return()=>{const i=L.indexOf(l);if(i>=0)L.splice(i,1)}}});
+  return {doc,collection:col=>({...q(col),doc:id=>doc(col+'/'+(id||crypto.randomUUID().replace(/-/g,''))),add:async d=>{const r=doc(col+'/'+crypto.randomUUID().replace(/-/g,''));await r.set(d);return r}})};
+}
+const localAssets={upload:async(b)=>{const id=crypto.randomUUID().replace(/-/g,'');await idb('readwrite',st=>st.put(b,id));return{id,url:'',sizeBytes:b.size,contentType:b.type}},delete:async id=>{await idb('readwrite',st=>st.delete(id));return{deleted:true}}};
+const localDL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
+async function getBlob(id){if(LOCAL){const b=await idb('readonly',st=>st.get(id));if(!b)throw{code:'archivo no disponible'};return b}const r=await fetch('/_blob/'+id);if(!r.ok)throw{code:'archivo no disponible'};return r.blob()}
+async function verLocal(id){if(FB){const w=window.open('','_blank');try{w.location=await urlFB(id)}catch(e){w&&w.close();aviso('No se pudo abrir el archivo.',1)}return}try{const d=docsAll().find(x=>x.archivo?.id===id),b=await getBlob(id);window.open(URL.createObjectURL(new Blob([b],{type:d?.archivo?.tipo||b.type})),'_blank')}catch(e){aviso('No se pudo abrir el archivo.',1)}}
+const docsAll=()=>[...docs,...portal.docs];
+
+/* ---------- FIREBASE (versión publicada en GitHub Pages) ---------- */
+const FIREBASE_CONFIG={apiKey:"AIzaSyAZNtlos2gWiTxEDdV9dSS93H1zhg4AFl8",authDomain:"cero-riesgo-360.firebaseapp.com",projectId:"cero-riesgo-360",storageBucket:"cero-riesgo-360.firebasestorage.app",messagingSenderId:"667317900449",appId:"1:667317900449:web:5e2eed10bdd073149b8ce0"};
+const ADMIN_EMAILS=['elvismartinez.1981@gmail.com'];
+let FB=false,fb=null,yo=null;
+async function initFB(){
+  const B='https://www.gstatic.com/firebasejs/10.14.1/';
+  const [A,AU,FS,ST]=await Promise.all(['firebase-app','firebase-auth','firebase-firestore','firebase-storage'].map(m=>import(B+m+'.js')));
+  const appF=A.initializeApp(FIREBASE_CONFIG);
+  fb={A,AU,FS,ST,app:appF,auth:AU.getAuth(appF),fs:FS.initializeFirestore(appF,{ignoreUndefinedProperties:true}),st:ST.getStorage(appF)};
+}
+function fbDB(){
+  const {FS,fs}=fb,wd=s=>({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata}),wq=s=>({docs:s.docs.map(wd),size:s.size,empty:s.empty,metadata:s.metadata});
+  const doc=p=>{const r=FS.doc(fs,p);return {id:r.id,path:p,get:async()=>wd(await FS.getDoc(r)),set:d=>FS.setDoc(r,d),update:d=>FS.updateDoc(r,d),delete:()=>FS.deleteDoc(r),onSnapshot:(n,e)=>FS.onSnapshot(r,s=>n(wd(s)),e)}};
+  const q=(col,cs)=>({orderBy:(f,d)=>q(col,[...cs,FS.orderBy(f,d||'asc')]),where:(f,o,v)=>q(col,[...cs,FS.where(f,o,v)]),
+    get:async()=>wq(await FS.getDocs(FS.query(FS.collection(fs,col),...cs))),onSnapshot:(n,e)=>FS.onSnapshot(FS.query(FS.collection(fs,col),...cs),s=>n(wq(s)),e)});
+  return {doc,collection:col=>({...q(col,[]),doc:id=>doc(id?col+'/'+id:FS.doc(FS.collection(fs,col)).path),add:async d=>{const r=await FS.addDoc(FS.collection(fs,col),d);return doc(r.path)}})};
+}
+const fbAssets={
+  upload:async(blob,o={})=>{const {ST,st}=fb,clave=ctx(true).clave||'general',id='empresas/'+clave+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+    const nom=o.nombre||'documento';await ST.uploadBytes(ST.ref(st,id),blob,{contentType:o.type||blob.type||'application/octet-stream',contentDisposition:"attachment; filename*=UTF-8''"+encodeURIComponent(nom)});return {id,url:'',sizeBytes:blob.size,contentType:o.type}},
+  delete:async id=>{try{await fb.ST.deleteObject(fb.ST.ref(fb.st,id))}catch(e){}return {deleted:true}}};
+const urlFB=id=>fb.ST.getDownloadURL(fb.ST.ref(fb.st,id));
+function loginHTML(msg){return `<section class="panel login">${folder}<h2>Ingresar</h2><p class="note">Entra con el correo y la contraseña que te entregó tu prevencionista de riesgos.</p>
+  <form id="fli" style="display:grid;gap:12px;margin-top:14px"><label>Correo<input id="liE" type="email" autocomplete="username" required></label><label>Contraseña<input id="liP" type="password" autocomplete="current-password" required></label>
+  <div id="liM">${msg?`<p class="msg err">${esc(msg)}</p>`:''}</div><div class="row"><button class="pri" type="submit">Entrar</button><button type="button" class="sm" id="liR">Olvidé mi contraseña</button></div></form></section>`}
+function pintarLogin(msg){
+  app.innerHTML=loginHTML(msg);
+  $('#fli').onsubmit=async ev=>{ev.preventDefault();$('#liM').innerHTML='<p class="msg">Ingresando…</p>';
+    try{await fb.AU.signInWithEmailAndPassword(fb.auth,$('#liE').value.trim(),$('#liP').value)}catch(x){$('#liM').innerHTML='<p class="msg err">Correo o contraseña incorrectos.</p>'}};
+  $('#liR').onclick=async()=>{const e=$('#liE').value.trim();if(!e){$('#liM').innerHTML='<p class="msg err">Escribe tu correo arriba y vuelve a presionar.</p>';return}
+    try{await fb.AU.sendPasswordResetEmail(fb.auth,e);$('#liM').innerHTML='<p class="msg">Te enviamos un correo para crear una nueva contraseña. Revisa también la carpeta de spam.</p>'}catch(x){$('#liM').innerHTML='<p class="msg err">No se pudo enviar el correo. Revisa que esté bien escrito.</p>'}};
+}
+function salirFB(){[unsubEmp,unsubDocs,unsubT,unsubR,unsubE,unsubP].forEach(f=>{try{f&&f()}catch(e){}});unsubCk.forEach(f=>f());pSubs.forEach(f=>f());fb.AU.signOut(fb.auth)}
+async function iniciarFB(){
+  FB=true;
+  try{await initFB()}catch(e){app.innerHTML='<div class="panel empty">'+folder+'<p>No se pudo conectar con el servidor. Revisa tu conexión a internet y recarga la página.</p></div>';return}
+  db=fbDB();assets=fbAssets;dl=localDL;
+  $('#tSalir').onclick=salirFB;
+  fb.AU.onAuthStateChanged(fb.auth,async u=>{
+    yo=u;sel=null;empresas=[];docs=[];resumen=null;portal={clave:null,info:null,docs:[]};
+    if(!u){$('#tabs').hidden=true;$('#tSalir').hidden=true;$('#sub').textContent='Gestión documental en prevención de riesgos';pintarLogin();return}
+    $('#tSalir').hidden=false;
+    if(ADMIN_EMAILS.includes((u.email||'').toLowerCase())){isAdmin=true;mode='admin';
+      $('#tabs').hidden=false;$('#sub').textContent='Panel del prevencionista';
+      $('#tAdmin').onclick=()=>setMode('admin');$('#tPortal').onclick=()=>setMode('portal');$('#tAdmin').classList.add('on');$('#tPortal').classList.remove('on');
+      renderAdmin();
+      unsubEmp=db.collection('admin/registro/empresas').orderBy('nombre').onSnapshot(s=>{empresas=s.docs.map(x=>({id:x.id,...x.data()}));if(sel&&!empresas.some(x=>x.id===sel)){sel=null;docs=[]}if(mode==='admin'&&!document.activeElement?.closest('form'))renderAdmin()},errLect);
+      return}
+    isAdmin=false;mode='portal';$('#tabs').hidden=true;
+    try{const s=await db.doc('usuarios/'+u.uid).get();const cl=s.exists&&s.data().clave;
+      if(!cl){app.innerHTML='<div class="panel empty">'+folder+'<p>Tu usuario todavía no tiene una empresa asignada. Pídele a tu prevencionista que revise tu acceso.</p></div>';return}
+      $('#sub').textContent='Carpeta de prevención de riesgos';await entrar(cl,true);if(!portal.info)app.innerHTML='<div class="panel empty">'+folder+'<p>No se encontró la carpeta de tu empresa. Pídele a tu prevencionista que revise tu acceso.</p></div>'}
+    catch(x){app.innerHTML='<div class="panel empty">'+folder+'<p>No se pudo leer tu acceso. Recarga la página o pídele a tu prevencionista que lo revise.</p></div>'}
+  });
+}
+/* usuarios de una empresa (solo administrador, solo Firebase) */
+async function cargarUsuarios(e){
+  const box=$('#uBox');if(!box)return;
+  try{const s=await db.collection('usuarios').where('clave','==',e.clave).get();const us=s.docs.map(d=>({id:d.id,...d.data()}));
+    box.innerHTML=us.length?us.map(u=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span><b>${esc(u.nombre||u.email)}</b> <small class="note">${esc(u.email||'')}</small></span><span data-cfu="${esc(u.id)}"><button class="sm del" data-ru="${esc(u.id)}">Quitar acceso</button></span></div>`).join('')
+      :'<p class="note" style="margin:6px 0">Esta empresa aún no tiene usuarios. Crea uno con <b>+ Usuario</b> y entrégale su correo y contraseña.</p>';
+    box.querySelectorAll('[data-ru]').forEach(b=>b.onclick=()=>{const sp=box.querySelector(`[data-cfu="${CSS.escape(b.dataset.ru)}"]`);sp.innerHTML='<button class="sm del" data-ok>Sí, quitar</button> <button class="sm" data-no>No</button>';
+      sp.querySelector('[data-no]').onclick=()=>cargarUsuarios(e);sp.querySelector('[data-ok]').onclick=async()=>{try{await db.doc('usuarios/'+b.dataset.ru).delete();cargarUsuarios(e)}catch(x){aviso('No se pudo quitar el acceso.',1)}}})}
+  catch(x){box.innerHTML='<p class="msg err">No se pudo leer la lista de usuarios.</p>'}
+}
+function formUsuario(e){
+  const f=$('#uForm');f.innerHTML=`<form id="fu" class="form" style="padding:12px 0 0"><label>Nombre<input id="uNom" placeholder="Ej.: Juan Pérez, gerente"></label><label>Correo *<input id="uMail" type="email" required></label>
+   <label>Contraseña inicial *<input id="uPass" type="text" minlength="6" required value="${esc(nuevaClave().slice(0,9))}"></label>
+   <div class="full"><div id="uMsg"></div><div class="row"><button class="pri" type="submit" id="uGo">Crear usuario</button><button type="button" id="uCan">Cancelar</button></div></div></form>`;
+  $('#uCan').onclick=()=>f.innerHTML='';
+  $('#fu').onsubmit=async ev=>{ev.preventDefault();const mail=$('#uMail').value.trim().toLowerCase(),pass=$('#uPass').value,nom=$('#uNom').value.trim();$('#uGo').disabled=true;$('#uMsg').innerHTML='<p class="msg">Creando…</p>';
+    let sec=null;try{sec=fb.A.initializeApp(FIREBASE_CONFIG,'sec'+Date.now());const sa=fb.AU.getAuth(sec);const cr=await fb.AU.createUserWithEmailAndPassword(sa,mail,pass);
+      await db.doc('usuarios/'+cr.user.uid).set({rol:'empresa',clave:e.clave,empresaId:e.id,email:mail,nombre:nom,creado:Date.now()});await fb.AU.signOut(sa);
+      f.innerHTML=`<p class="msg">Usuario creado. Entrégale a la empresa el enlace de la página, el correo <b>${esc(mail)}</b> y la contraseña <b>${esc(pass)}</b>. Podrá cambiarla con "Olvidé mi contraseña".</p>`;cargarUsuarios(e)}
+    catch(x){const c=x.code||'';$('#uMsg').innerHTML=`<p class="msg err">${c.includes('email-already-in-use')?'Ese correo ya tiene un usuario creado.':c.includes('weak-password')?'La contraseña debe tener al menos 6 caracteres.':c.includes('invalid-email')?'El correo no es válido.':'No se pudo crear el usuario.'}</p>`;$('#uGo').disabled=false}
+    finally{if(sec)fb.A.deleteApp(sec).catch(()=>{})}};
+}
+
+/* ---------- ARRANQUE ---------- */
+function aviso(t,err){const p=document.createElement('p');p.className='msg'+(err?' err':'');p.textContent=t;const box=$('#docsBox');box?box.prepend(p):app.prepend(p);setTimeout(()=>p.remove(),6000)}
+function setMode(m){mode=m;tab='docs';$('#tAdmin').classList.toggle('on',m==='admin');$('#tPortal').classList.toggle('on',m==='portal');filtro='Todos';busca='';m==='admin'?renderAdmin():renderPortal()}
+async function start(){
+  const C=window.claude;
+  if(!C?.use&&location.protocol==='https:')return iniciarFB();
+  if(!C?.use){
+    LOCAL=true;db=localDB();assets=localAssets;dl=localDL;isAdmin=true;
+    const bn=document.createElement('div');bn.className='wrap';bn.style.cssText='background:#ffd400;color:#14201c;padding-block:8px;font-size:14px';
+    bn.innerHTML='<div style="max-width:1240px;margin:0 auto"><b>Modo de prueba local:</b> los datos y archivos quedan guardados solo en este navegador y este computador.</div>';
+    document.querySelector('header').after(bn);
+    $('#tabs').hidden=false;$('#sub').textContent='Panel del prevencionista (prueba local)';
+    $('#tAdmin').onclick=()=>setMode('admin');$('#tPortal').onclick=()=>setMode('portal');
+    renderAdmin();
+    db.collection('admin/registro/empresas').orderBy('nombre').onSnapshot(s=>{empresas=s.docs.map(x=>({id:x.id,...x.data()}));if(sel&&!empresas.some(x=>x.id===sel)){sel=null;docs=[]}if(mode==='admin'&&!document.activeElement?.closest('form'))renderAdmin()});
+    return;
+  }
+  const timer=setTimeout(()=>{if(!db)app.innerHTML='<div class="panel empty">'+folder+'<p>No se pudo conectar con el sistema todavía. Revisa tu conexión o que hayas iniciado sesión.</p></div>'},12000);
+  const [d,u]=await Promise.all([C.use('db'),C.use('user')]);
+  db=d;clearTimeout(timer);
+  if(!db){app.innerHTML='<div class="panel empty">'+folder+'<p>Inicia sesión en Claude para ver tus documentos.</p></div>';return}
+  isAdmin=(await u?.canEdit())??false;
+  C.use('downloads').then(x=>dl=x);
+  if(isAdmin){
+    assets=await C.use('assets');
+    $('#tabs').hidden=false;$('#sub').textContent='Panel del prevencionista';
+    $('#tAdmin').onclick=()=>setMode('admin');$('#tPortal').onclick=()=>setMode('portal');
+    renderAdmin();
+    unsubEmp=db.collection('admin/registro/empresas').orderBy('nombre').onSnapshot(s=>{empresas=s.docs.map(x=>({id:x.id,...x.data()}));if(sel&&!empresas.some(x=>x.id===sel)){sel=null;docs=[]}if(mode==='admin'&&!document.activeElement?.closest('form'))renderAdmin()},()=>aviso('No se pudo leer la lista de empresas.',1));
+  }else{
+    mode='portal';renderPortal();const k=ls.get('cr360_clave');if(k)entrar(k,true);
+  }
+}
+start();
+}
+</script>
